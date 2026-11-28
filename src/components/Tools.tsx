@@ -61,7 +61,7 @@ export default function Tools() {
 
         {/* Content-width strip that fades out at its edges; pauses on hover. Static and wrapped under reduced motion. */}
         <div
-          className="group overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] py-2 motion-reduce:[mask-image:none]"
+          className="group overflow-hidden mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] py-2 motion-reduce:mask-none"
           data-animate="tools"
         >
           <div className="flex w-max animate-marquee [--marquee-duration:40s] group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center lg:[--marquee-duration:60s]">

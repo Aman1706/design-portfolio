@@ -11,9 +11,9 @@ import Tools from "@/components/Tools";
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-[60px] md:gap-[90px] lg:gap-[120px] 2xl:gap-[140px] 3xl:gap-[160px]">
+    <div className="flex flex-col gap-15 md:gap-22.5 lg:gap-30 2xl:gap-35 3xl:gap-40">
       <Navbar />
-      <main className="flex flex-col gap-[60px] md:gap-[90px] lg:gap-[120px] 2xl:gap-[140px] 3xl:gap-[160px]">
+      <main className="flex flex-col gap-15 md:gap-22.5 lg:gap-30 2xl:gap-35 3xl:gap-40">
         <Hero />
         <Skills />
         <Tools />

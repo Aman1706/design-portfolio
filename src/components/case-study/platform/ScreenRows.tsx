@@ -21,7 +21,7 @@ function Group({ group, inverted, theme }: { group: ScreenGroup; inverted: boole
           {group.screens.map((screen) => (
             <div key={screen.src} className="flex flex-col gap-3 lg:gap-4" style={{ maxWidth: screen.width / 2 }}>
               {screen.step && (
-                <p className="flex items-center gap-2 text-[13px] leading-[1.5] font-semibold">
+                <p className="flex items-center gap-2 text-[13px] leading-normal font-semibold">
                   <span
                     className={`flex size-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white ${theme.badge}`}
                   >
@@ -42,7 +42,7 @@ function Group({ group, inverted, theme }: { group: ScreenGroup; inverted: boole
             </div>
           ))}
         </div>
-        <figcaption className="flex max-w-[442px] flex-col gap-1.5 leading-[1.5]">
+        <figcaption className="flex max-w-110.5 flex-col gap-1.5 leading-normal">
           <span className="text-[16px] font-semibold lg:text-[18px]">{group.title}</span>
           <span className={`text-[14px] lg:text-[15px] ${inverted ? "text-surface/75" : "text-ink-soft"}`}>
             {group.body}
@@ -78,15 +78,15 @@ export default function ScreenRows({
         return (
           <div
             key={i}
-            className={`flex flex-col gap-6 lg:gap-8 ${row.panel ? `rounded-[24px] p-5 md:p-8 lg:rounded-[32px] lg:p-10 ${panel}` : ""}`}
+            className={`flex flex-col gap-6 lg:gap-8 ${row.panel ? `rounded-3xl p-5 md:p-8 lg:rounded-4xl lg:p-10 ${panel}` : ""}`}
             // The cursor's "View" label is cream, so use the bright red rather than cream on the solid band
             data-cursor-tone={row.panel === "solid" ? "light" : undefined}
           >
             {row.heading && (
-              <div className="flex max-w-[720px] flex-col gap-3" data-animate="reveal">
+              <div className="flex max-w-180 flex-col gap-3" data-animate="reveal">
                 <h3 className="text-[32px] leading-[normal] font-semibold lg:text-[40px]">{row.heading.title}</h3>
                 <p
-                  className={`text-[16px] leading-[1.5] lg:text-[17px] ${inverted ? "text-surface/80" : "text-ink-soft"}`}
+                  className={`text-[16px] leading-normal lg:text-[17px] ${inverted ? "text-surface/80" : "text-ink-soft"}`}
                 >
                   {row.heading.body}
                 </p>

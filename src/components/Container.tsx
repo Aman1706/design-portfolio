@@ -6,9 +6,7 @@ import type { ReactNode } from "react";
  */
 export default function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div
-      className={`mx-auto w-full max-w-[1280px] px-4 md:px-10 lg:px-20 2xl:max-w-[1440px] 3xl:max-w-[1680px] ${className}`}
-    >
+    <div className={`mx-auto w-full max-w-7xl px-4 md:px-10 lg:px-20 2xl:max-w-360 3xl:max-w-[1680px] ${className}`}>
       {children}
     </div>
   );

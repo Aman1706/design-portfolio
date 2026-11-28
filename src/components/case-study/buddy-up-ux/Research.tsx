@@ -34,13 +34,9 @@ export default function Research() {
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5">
             {q.charts.map((chart) => (
-              <div
-                key={chart.title}
-                className={`${darkCard} flex flex-col gap-[18px] p-6 lg:p-8`}
-                data-animate="reveal"
-              >
+              <div key={chart.title} className={`${darkCard} flex flex-col gap-4.5 p-6 lg:p-8`} data-animate="reveal">
                 <h3 className="text-[18px] leading-[normal] font-semibold">{chart.title}</h3>
-                <ul className="flex flex-col gap-[18px]">
+                <ul className="flex flex-col gap-4.5">
                   {chart.rows.map((row) => (
                     <li key={row.label} className="flex flex-col gap-1.5">
                       <div className="flex items-start justify-between gap-4 leading-[normal]">
@@ -78,7 +74,7 @@ export default function Research() {
               {q.wishes.map((wish, i) => (
                 <li
                   key={wish}
-                  className={`rounded-[24px] px-5 py-3 text-[15px] leading-[normal] text-ink ${
+                  className={`rounded-3xl px-5 py-3 text-[15px] leading-[normal] text-ink ${
                     i % 2 === 0 ? "bg-lavender" : "bg-white"
                   }`}
                 >
