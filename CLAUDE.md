@@ -53,3 +53,5 @@ Single-page portfolio for Aman Nayak, built from Figma with Next.js 16 (App Rout
 
 ## Checks
 `npm run lint`, `npm run format:check` and `npm run build` must pass. Prettier (120 columns, `prettier-plugin-tailwindcss` sorts classes) is the formatter: run `npm run format`.
+`npm run lint:classes` flags Tailwind classes with a canonical shorter form (the IntelliSense "can be written as" hints, e.g. `rounded-[24px]` → `rounded-3xl`); fix with `npm run lint:classes -- --fix`, then `npm run format`.
+A Claude Code `PreToolUse` hook (`.claude/hooks/check-before-commit.sh`) runs `lint`, `format:check` and `lint:classes` before any `git commit` Claude makes and blocks it on failure. It doesn't run `build` (too slow) and doesn't cover commits made outside Claude.
