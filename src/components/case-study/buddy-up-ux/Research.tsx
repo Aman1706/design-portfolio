@@ -74,7 +74,7 @@ export default function Research() {
               {q.wishes.map((wish, i) => (
                 <li
                   key={wish}
-                  className={`rounded-[24px] px-5 py-3 text-[15px] leading-[normal] text-ink ${
+                  className={`rounded-3xl px-5 py-3 text-[15px] leading-[normal] text-ink ${
                     i % 2 === 0 ? "bg-lavender" : "bg-white"
                   }`}
                 >

@@ -78,7 +78,7 @@ export default function ScreenRows({
         return (
           <div
             key={i}
-            className={`flex flex-col gap-6 lg:gap-8 ${row.panel ? `rounded-[24px] p-5 md:p-8 lg:rounded-[32px] lg:p-10 ${panel}` : ""}`}
+            className={`flex flex-col gap-6 lg:gap-8 ${row.panel ? `rounded-3xl p-5 md:p-8 lg:rounded-4xl lg:p-10 ${panel}` : ""}`}
             // The cursor's "View" label is cream, so use the bright red rather than cream on the solid band
             data-cursor-tone={row.panel === "solid" ? "light" : undefined}
           >

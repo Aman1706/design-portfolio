@@ -4,10 +4,52 @@ import { tools } from "@/data/content";
 import Container from "./Container";
 import SectionHeading, { Accent } from "./SectionHeading";
 
-/** Logos are 104px on desktop (Figma); 86.57px on mobile, larger on big monitors. */
-const MOBILE_SCALE = 86.57 / 104;
+/** Logos are 104px on desktop (Figma); smaller on phones/tablets, larger on big monitors. */
+const MOBILE_SCALE = 64 / 104;
+const TABLET_SCALE = 80 / 104; // ≥768
 const XL_SCALE = 120 / 104; // ≥1536
 const XXL_SCALE = 136 / 104; // ≥1920
+
+/**
+ * The track is 4 copies of the list: two per half, so each half is wider than the widest container
+ * (1520px) and the -50% loop never shows an empty edge. Only the first copy is exposed to AT.
+ */
+const COPIES = 4;
+
+function ToolList({ copy }: { copy: number }) {
+  const decorative = copy > 0;
+  return (
+    <ul
+      aria-hidden={decorative || undefined}
+      // Trailing padding = the gap, so the seam between copies matches the spacing inside them
+      className={`flex shrink-0 items-center gap-12 pr-12 motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:pr-0 md:gap-16 md:pr-16 lg:gap-24 lg:pr-24 2xl:gap-28 2xl:pr-28 ${
+        decorative ? "motion-reduce:hidden" : ""
+      }`}
+    >
+      {tools.map((tool) => (
+        <li key={tool.name} className="shrink-0">
+          <Image
+            src={tool.icon}
+            alt={decorative ? "" : tool.name}
+            title={tool.name}
+            width={tool.width}
+            height={tool.height}
+            style={
+              {
+                "--w-mobile": `${tool.width * MOBILE_SCALE}px`,
+                "--w-tablet": `${tool.width * TABLET_SCALE}px`,
+                "--w-desktop": `${tool.width}px`,
+                "--w-xl": `${tool.width * XL_SCALE}px`,
+                "--w-xxl": `${tool.width * XXL_SCALE}px`,
+              } as CSSProperties
+            }
+            className="h-auto w-(--w-mobile) transition-transform duration-200 ease-out hover:-translate-y-1 motion-reduce:transition-none md:w-(--w-tablet) lg:w-(--w-desktop) 2xl:w-(--w-xl) 3xl:w-(--w-xxl)"
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Tools() {
   return (
@@ -17,32 +59,17 @@ export default function Tools() {
           <Accent>Tools</Accent> of Choice
         </SectionHeading>
 
-        <ul className="grid grid-cols-3 items-center gap-y-10 lg:flex lg:h-35 lg:justify-between" data-animate="tools">
-          {tools.map((tool) => (
-            <li
-              key={tool.name}
-              className="flex justify-start nth-[3n]:justify-end nth-[3n+2]:justify-center"
-              data-animate="tool"
-            >
-              <Image
-                src={tool.icon}
-                alt={tool.name}
-                title={tool.name}
-                width={tool.width}
-                height={tool.height}
-                style={
-                  {
-                    "--w-mobile": `${tool.width * MOBILE_SCALE}px`,
-                    "--w-desktop": `${tool.width}px`,
-                    "--w-xl": `${tool.width * XL_SCALE}px`,
-                    "--w-xxl": `${tool.width * XXL_SCALE}px`,
-                  } as CSSProperties
-                }
-                className="h-auto w-(--w-mobile) transition-transform duration-200 ease-out hover:-translate-y-1 motion-reduce:transition-none lg:w-(--w-desktop) 2xl:w-(--w-xl) 3xl:w-(--w-xxl)"
-              />
-            </li>
-          ))}
-        </ul>
+        {/* Content-width strip that fades out at its edges; pauses on hover. Static and wrapped under reduced motion. */}
+        <div
+          className="group overflow-hidden mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] py-2 motion-reduce:mask-none"
+          data-animate="tools"
+        >
+          <div className="flex w-max animate-marquee [--marquee-duration:40s] group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center lg:[--marquee-duration:60s]">
+            {Array.from({ length: COPIES }, (_, copy) => (
+              <ToolList key={copy} copy={copy} />
+            ))}
+          </div>
+        </div>
       </Container>
     </section>
   );

@@ -88,17 +88,17 @@ export default function PageAnimations() {
           );
         });
 
-        // ── Tool logos: soft pop-in ───────────────────────────────────────
+        // ── Tool logos: the (already scrolling) strip fades up ────────────
         const tools = document.querySelector(sel("tools"));
         if (tools) {
           gsap.fromTo(
-            tools.querySelectorAll(sel("tool")),
-            { scale: 0.9, autoAlpha: 0 },
+            tools,
+            { y: 24, autoAlpha: 0 },
             {
-              scale: 1,
+              y: 0,
               autoAlpha: 1,
-              duration: 0.6,
-              stagger: 0.06,
+              duration: 0.8,
+              ease: "power2.out",
               scrollTrigger: { trigger: tools, start: REVEAL_START, once: true },
             },
           );

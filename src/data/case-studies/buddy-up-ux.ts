@@ -28,7 +28,7 @@ export const hero: CaseBanner = {
     "banner.webp",
     2560,
     1682,
-    "Buddy Up wordmark beside an illustration of Bud, the blue mascot, sitting on a desk with books, a notebook and a mug at sunset",
+    "Buddy Up wordmark on a dotted research board with sticky-note findings, a wireframe, a user flow and Bud, the blue mascot",
   ),
 };
 

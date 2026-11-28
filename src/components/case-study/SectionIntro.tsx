@@ -57,7 +57,7 @@ export function SectionText({
 }) {
   return (
     <p
-      className={`text-[16px] leading-[1.5] lg:text-[18px] 3xl:text-[20px] ${
+      className={`text-[16px] leading-normal lg:text-[18px] 3xl:text-[20px] ${
         tone === "dark" ? "text-on-dark-soft" : "text-ink-soft"
       } ${className}`}
       data-animate="reveal"
