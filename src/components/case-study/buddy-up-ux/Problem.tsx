@@ -13,7 +13,7 @@ export default function Problem() {
           data-animate="heading"
         >
           {problem.title.map((line) => (
-            <span key={line} className="-mb-[0.15em] block overflow-hidden pb-[0.15em]">
+            <span key={line} className="mb-[-0.15em] block overflow-hidden pb-[0.15em]">
               <span className="block" data-animate="mask-inner">
                 {line}
               </span>
@@ -25,7 +25,7 @@ export default function Problem() {
       <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
         {/* Photo with the overlay card */}
         <figure
-          className="relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-[24px] p-4 md:min-h-[480px] md:p-8 lg:w-[53.6%] lg:shrink-0 lg:rounded-[32px]"
+          className="relative flex min-h-105 flex-col justify-end overflow-hidden rounded-3xl p-4 md:min-h-120 md:p-8 lg:w-[53.6%] lg:shrink-0 lg:rounded-4xl"
           data-animate="reveal"
         >
           <Image
@@ -35,8 +35,8 @@ export default function Problem() {
             sizes="(min-width: 1024px) 54vw, 100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-buddy/10 to-buddy/15" aria-hidden="true" />
-          <figcaption className="relative flex flex-col gap-2 rounded-[20px] bg-buddy-tint px-5 py-5 lg:rounded-[24px] lg:px-7 lg:py-6">
+          <div className="absolute inset-0 bg-linear-to-r from-buddy/10 to-buddy/15" aria-hidden="true" />
+          <figcaption className="relative flex flex-col gap-2 rounded-[20px] bg-buddy-tint px-5 py-5 lg:rounded-3xl lg:px-7 lg:py-6">
             <span className="text-[28px] leading-[normal] font-semibold lg:text-[36px]">
               {problem.overlay.title} <span className="text-buddy">{problem.overlay.accent}</span>
             </span>
@@ -47,12 +47,8 @@ export default function Problem() {
         {/* The three questions */}
         <ol className="flex flex-col gap-4 lg:flex-1">
           {problem.questions.map((q, i) => (
-            <li
-              key={q.title}
-              className="flex flex-1 items-center gap-5 rounded-[24px] bg-white p-6"
-              data-animate="reveal"
-            >
-              <span className="flex size-14 shrink-0 items-center justify-center rounded-[16px] bg-buddy-soft text-[18px] font-semibold text-buddy">
+            <li key={q.title} className="flex flex-1 items-center gap-5 rounded-3xl bg-white p-6" data-animate="reveal">
+              <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-buddy-soft text-[18px] font-semibold text-buddy">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="flex flex-col gap-1 leading-[normal]">
@@ -66,7 +62,7 @@ export default function Problem() {
       </div>
 
       <div
-        className="flex flex-col gap-3 rounded-[24px] bg-ink px-6 py-7 lg:px-10 lg:py-8"
+        className="flex flex-col gap-3 rounded-3xl bg-ink px-6 py-7 lg:px-10 lg:py-8"
         data-cursor-tone="light"
         data-animate="reveal"
       >

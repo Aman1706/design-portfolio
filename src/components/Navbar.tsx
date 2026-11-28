@@ -14,7 +14,7 @@ export default function Navbar({ progress = false }: { progress?: boolean }) {
     // The header's background stays solid while its contents fade in (data-animate="nav" is on <nav>):
     // when the page loads scrolled (back button, /#section links) a fading header would let the
     // content underneath show through.
-    <header className="sticky top-0 z-40 bg-surface pt-[15px] md:pt-0">
+    <header className="sticky top-0 z-40 bg-surface pt-3.75 md:pt-0">
       <Container>
         <nav
           aria-label="Primary"

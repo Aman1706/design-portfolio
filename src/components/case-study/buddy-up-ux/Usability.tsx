@@ -47,7 +47,7 @@ export default function Usability() {
           {usability.tasks.map((task, i) => (
             <li
               key={task}
-              className="flex items-center gap-2.5 rounded-[16px] border border-surface/8 bg-card-dark px-5 py-4 leading-[normal]"
+              className="flex items-center gap-2.5 rounded-2xl border border-surface/8 bg-card-dark px-5 py-4 leading-[normal]"
             >
               <span className="text-[14px] font-semibold text-buddy">{String(i + 1).padStart(2, "0")}</span>
               <span className="text-[16px] font-medium">{task}</span>
@@ -75,7 +75,7 @@ export default function Usability() {
                   <p className="text-[14px] text-ink-soft-alt">{p.role}</p>
                 </div>
               </div>
-              <p className="flex items-center gap-2 self-start rounded-[16px] bg-active/15 px-3.5 py-2 text-[13px] leading-[normal] font-medium text-active">
+              <p className="flex items-center gap-2 self-start rounded-2xl bg-active/15 px-3.5 py-2 text-[13px] leading-[normal] font-medium text-active">
                 <span className="size-2 rounded-full bg-active" aria-hidden="true" />
                 {p.completed}
               </p>
@@ -97,7 +97,7 @@ export default function Usability() {
       </div>
 
       <div
-        className="flex flex-col gap-8 rounded-[24px] border border-dashed border-surface/20 p-5 md:p-8 lg:rounded-[32px] lg:p-12"
+        className="flex flex-col gap-8 rounded-3xl border border-dashed border-surface/20 p-5 md:p-8 lg:rounded-4xl lg:p-12"
         data-animate="reveal"
       >
         <div className="flex flex-col gap-4 lg:gap-8">

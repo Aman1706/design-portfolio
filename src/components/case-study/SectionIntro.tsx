@@ -49,7 +49,7 @@ export function SectionTitle({
 export function SectionText({
   children,
   tone = "light",
-  className = "max-w-[720px]",
+  className = "max-w-180",
 }: {
   children: ReactNode;
   tone?: Tone;

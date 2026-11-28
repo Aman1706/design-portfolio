@@ -25,7 +25,7 @@ function SplitIntro({ label, title, intro }: { label: string; title: string; int
       <SectionLabel>{label}</SectionLabel>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
         <SectionTitle>{title}</SectionTitle>
-        <SectionText className="max-w-[480px] lg:pb-3">{intro}</SectionText>
+        <SectionText className="max-w-120 lg:pb-3">{intro}</SectionText>
       </div>
     </div>
   );
@@ -95,7 +95,7 @@ export default function BuddyUpUxCaseStudy() {
           <div className="flex flex-col gap-4 lg:gap-6">
             <SectionLabel>{ia.label}</SectionLabel>
             <Chip>{ia.chip}</Chip>
-            <h2 className="max-w-[760px] text-[22px] leading-[1.35] font-medium lg:text-[28px]" data-animate="reveal">
+            <h2 className="max-w-190 text-[22px] leading-[1.35] font-medium lg:text-[28px]" data-animate="reveal">
               {ia.lead}
             </h2>
           </div>

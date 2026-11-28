@@ -9,7 +9,7 @@ export default function Wireframes() {
     <CaseSection tone="white" label="Wireframes">
       <SectionIntro label={wireframes.label} title={wireframes.title} intro={wireframes.intro} />
 
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-10 lg:gap-x-[40px] lg:gap-y-14 lg:px-[22px]">
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-10 lg:gap-x-10 lg:gap-y-14 lg:px-5.5">
         {wireframes.screens.map((screen) => (
           <li key={screen.caption} data-animate="reveal">
             <figure className="flex flex-col items-center gap-4">
@@ -17,7 +17,7 @@ export default function Wireframes() {
                 image={screen.image}
                 fit
                 sizes="(min-width: 1024px) 322px, (min-width: 768px) 30vw, 45vw"
-                className="mx-auto max-w-[322px]"
+                className="mx-auto max-w-80.5"
               />
               <figcaption className="text-center text-[14px] leading-[normal] font-medium lg:text-[16px]">
                 {screen.caption}

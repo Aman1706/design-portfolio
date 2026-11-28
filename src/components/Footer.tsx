@@ -8,7 +8,7 @@ export default function Footer() {
     <footer id="contact" className="bg-ink text-surface" data-animate="footer" data-cursor-tone="light">
       <Container className="flex flex-col gap-10 py-5 lg:py-10 2xl:gap-12 2xl:py-14">
         {/* Email CTA */}
-        <div className="flex flex-col gap-[18px]">
+        <div className="flex flex-col gap-4.5">
           <h2
             className="font-display text-[clamp(32px,10.25vw,96px)] leading-[normal] font-bold whitespace-nowrap 2xl:text-[112px] 3xl:text-[128px]"
             data-animate="heading"
@@ -32,7 +32,7 @@ export default function Footer() {
 
         {/* Details */}
         <div className="flex flex-col gap-10 border-y border-divider-alt py-8 leading-[normal] lg:flex-row lg:items-start lg:justify-between">
-          <div className="flex flex-col gap-4 lg:w-[509px]">
+          <div className="flex flex-col gap-4 lg:w-127.25">
             <p className="text-[20px] font-medium">{site.name}</p>
             <p className="text-[18px] text-ink-soft-alt">{site.footerBio}</p>
             <p className="flex items-center gap-2 self-start rounded-[20px] border border-pill-border px-4 py-2 text-[16px] lg:text-[18px]">
@@ -59,7 +59,7 @@ export default function Footer() {
               </ul>
             </nav>
 
-            <div className="flex flex-col gap-4 font-medium lg:w-[96px]">
+            <div className="flex flex-col gap-4 font-medium lg:w-24">
               <p className="text-[20px] text-ink-soft-alt">Elsewhere</p>
               <ul className="flex flex-col gap-4 text-[20px] lg:text-[18px]">
                 {externalLinks.map((link) => (

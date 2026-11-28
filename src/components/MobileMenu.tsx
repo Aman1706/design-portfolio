@@ -88,7 +88,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
       aria-hidden={!open}
       inert={!open}
       aria-label="Menu"
-      className="fixed inset-0 z-50 flex touch-none flex-col overscroll-contain bg-surface px-4 pt-[15px] pb-10 md:hidden"
+      className="fixed inset-0 z-50 flex touch-none flex-col overscroll-contain bg-surface px-4 pt-3.75 pb-10 md:hidden"
       data-animate="mobile-menu"
     >
       <div className="flex items-center justify-between border-b border-divider py-3">
@@ -97,7 +97,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
           type="button"
           aria-label="Close menu"
           onClick={onClose}
-          className="-m-1 flex size-[39px] items-center justify-center"
+          className="-m-1 flex size-9.75 items-center justify-center"
         >
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
             <path d="M3 3l16 16M19 3L3 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />

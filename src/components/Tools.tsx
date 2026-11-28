@@ -17,14 +17,11 @@ export default function Tools() {
           <Accent>Tools</Accent> of Choice
         </SectionHeading>
 
-        <ul
-          className="grid grid-cols-3 items-center gap-y-10 lg:flex lg:h-[140px] lg:justify-between"
-          data-animate="tools"
-        >
+        <ul className="grid grid-cols-3 items-center gap-y-10 lg:flex lg:h-35 lg:justify-between" data-animate="tools">
           {tools.map((tool) => (
             <li
               key={tool.name}
-              className="flex justify-start [&:nth-child(3n)]:justify-end [&:nth-child(3n+2)]:justify-center"
+              className="flex justify-start nth-[3n]:justify-end nth-[3n+2]:justify-center"
               data-animate="tool"
             >
               <Image

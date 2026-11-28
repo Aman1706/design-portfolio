@@ -16,7 +16,7 @@ function BlockView({ block, dark, theme }: { block: Block; dark: boolean; theme:
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[300px_1fr] lg:gap-12">
           <div className="flex flex-col gap-4" data-animate="reveal">
             <h3 className="text-[28px] leading-[normal] font-medium lg:text-[32px]">{block.title}</h3>
-            <p className="max-w-[560px] text-[16px] leading-[1.5] text-ink-soft">{block.body}</p>
+            <p className="max-w-140 text-[16px] leading-normal text-ink-soft">{block.body}</p>
           </div>
           <div data-animate="reveal">
             <ZoomableImage image={block.image} sizes="(min-width: 1024px) 772px, 100vw" />
@@ -74,7 +74,7 @@ function BlockView({ block, dark, theme }: { block: Block; dark: boolean; theme:
             src={block.src}
             title={block.title}
             loading="lazy"
-            className="hidden h-[820px] w-full rounded-[24px] border border-divider bg-white lg:block 2xl:h-[900px]"
+            className="hidden h-205 w-full rounded-3xl border border-divider bg-white lg:block 2xl:h-225"
           />
           <a
             href={block.src}
