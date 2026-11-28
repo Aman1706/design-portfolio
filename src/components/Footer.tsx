@@ -44,39 +44,42 @@ export default function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Footer pages" className="flex flex-col gap-4 font-medium">
-            <p className="text-[20px] text-ink-soft-alt">Pages</p>
-            <ul className="flex flex-col gap-4 text-[20px] lg:text-[18px]">
-              {footerPages.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} className="link-underline transition-colors hover:text-accent-alt">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {/* Two columns on mobile; `contents` at lg so both join the row above */}
+          <div className="grid grid-cols-2 gap-6 lg:contents">
+            <nav aria-label="Footer pages" className="flex flex-col gap-4 font-medium">
+              <p className="text-[20px] text-ink-soft-alt">Pages</p>
+              <ul className="flex flex-col gap-4 text-[20px] lg:text-[18px]">
+                {footerPages.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href} className="link-underline transition-colors hover:text-accent-alt">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <div className="flex flex-col gap-4 font-medium lg:w-[96px]">
-            <p className="text-[20px] text-ink-soft-alt">Elsewhere</p>
-            <ul className="flex flex-col gap-4 text-[20px] lg:text-[18px]">
-              {externalLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-underline whitespace-nowrap transition-colors hover:text-accent-alt"
-                  >
-                    {link.label} <span className="text-accent-alt">↗</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-col gap-4 font-medium lg:w-[96px]">
+              <p className="text-[20px] text-ink-soft-alt">Elsewhere</p>
+              <ul className="flex flex-col gap-4 text-[20px] lg:text-[18px]">
+                {externalLinks.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-underline whitespace-nowrap transition-colors hover:text-accent-alt"
+                    >
+                      {link.label} <span className="text-accent-alt">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
-        <p className="text-[14px] leading-[normal] text-ink-soft-alt">{site.copyright}</p>
+        <p className="pr-16 text-[14px] leading-[normal] text-ink-soft-alt md:pr-0">{site.copyright}</p>
       </Container>
     </footer>
   );
