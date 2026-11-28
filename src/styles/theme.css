@@ -37,6 +37,17 @@
 
   /* Extra breakpoint for large monitors (Tailwind's 2xl = 1536px is the step before it) */
   --breakpoint-3xl: 120rem; /* 1920px */
+
+  /* Tools logo strip, moving left to right: the track holds two identical halves, so -50% → 0 loops seamlessly */
+  --animate-marquee: marquee var(--marquee-duration, 60s) linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
 }
 
 @theme inline {

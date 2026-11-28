@@ -26,7 +26,7 @@ Single-page portfolio for Aman Nayak, built from Figma with Next.js 16 (App Rout
 ## Decisions
 - Static pages first; animations come later with GSAP. Elements carry `data-animate="…"` hooks for this — keep them.
 - **GSAP:** import `gsap`, `ScrollTrigger` and `useGSAP` only from `@/lib/gsap` (registers plugins once). Use them in client components inside `useGSAP()` with a scope ref. Register new plugins in that file. Respect `prefers-reduced-motion` (e.g. via `gsap.matchMedia()`).
-- **Motion style:** subtle, short, run-once. Nothing loops except the footer status-dot ping. All motion is off under `prefers-reduced-motion`.
+- **Motion style:** subtle, short, run-once. Nothing loops except the footer status-dot ping and the Tools logo marquee (CSS `animate-marquee`, pauses on hover, static and wrapped under reduced motion). All motion is off under `prefers-reduced-motion`.
 - **Where motion lives:**
   - Hovers are CSS only (`.link-underline` utility in `globals.css`, Tailwind `hover:` classes).
   - Load/scroll animations are all in `src/components/PageAnimations.tsx` (home) and `src/components/CaseStudyAnimations.tsx` (case studies), targeting `data-animate` attributes. Pieces both use (`sel`, `fadeInNav`, `revealMaskedHeadings`) are in `src/lib/animations.ts`. Case-study blocks use the generic `data-animate="reveal"` fade-up. Section components stay server components.
@@ -36,7 +36,7 @@ Single-page portfolio for Aman Nayak, built from Figma with Next.js 16 (App Rout
 - **Pre-animation hidden state:** the inline script in `layout.tsx` adds `.js` to `<html>`. `globals.css` hides animation targets only under `.js` + motion allowed, with a 4s fallback that reveals them. A new animated target needs its `data-animate` value added to that list, and must be revealed with `autoAlpha` via `fromTo`.
 - **Masked reveals** use an `overflow-hidden` wrapper around a `data-animate="mask-inner"` span. The hero masks have extra padding for descenders; the `h1` is `flex-col` so their negative margins don't collapse.
 - Navbar is plain `sticky` — no hide-on-scroll (tried and removed).
-- **Cursor dot** (`src/components/CursorDot.tsx`): red dot trailing the native cursor; opens into a ring over links/buttons, "View" badge over `data-cursor="view"` (case-study images). Bright red (`accent-alt`) inside `data-cursor-tone="light"` (footer, dark case-study sections, lightbox) — add it to any new dark area; cream inside `data-cursor-tone="cream"` for red areas (scroll-to-top button, which turns red on hover). Fine pointers + motion allowed only. It's the one continuous motion besides the status-dot ping — it reacts to input, never loops.
+- **Cursor dot** (`src/components/CursorDot.tsx`): red dot trailing the native cursor; opens into a ring over links/buttons, "View" badge over `data-cursor="view"` (case-study images). Bright red (`accent-alt`) inside `data-cursor-tone="light"` (footer, dark case-study sections, lightbox) — add it to any new dark area; cream inside `data-cursor-tone="cream"` for red areas (scroll-to-top button, which turns red on hover). Fine pointers + motion allowed only. Besides the status-dot ping and the Tools marquee it's the only continuous motion — it reacts to input, never loops.
 - Scroll-to-top button appears when the footer (`#contact`) is in view.
 - No dark mode: the site always uses the Figma palette.
 
