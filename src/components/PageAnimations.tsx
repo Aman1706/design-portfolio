@@ -5,7 +5,7 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { initAnchorScroll } from "@/lib/smooth-scroll";
 
 /**
- * All page-level motion: gliding in-page links, the hero load + scroll-out, and run-once scroll reveals.
+ * All page-level motion: gliding in-page links, the hero load sequence, and run-once scroll reveals.
  * Targets the `data-animate` attributes in the (server-rendered) section components.
  * Initial hidden states live in globals.css; everything here is skipped for reduced motion.
  */
@@ -69,18 +69,6 @@ export default function PageAnimations() {
 
       // Everything below is scroll-triggered: set up once the route's scroll position has settled
       return onNextFrame(context, () => {
-        // ── Hero: drifts up and fades out as you scroll past ──────────────
-        const hero = document.querySelector(sel("hero"));
-        const heroInner = hero?.firstElementChild;
-        if (hero && heroInner) {
-          gsap.to(heroInner, {
-            yPercent: -10,
-            opacity: 0,
-            ease: "none",
-            scrollTrigger: { trigger: hero, start: "top 15%", end: "bottom top", scrub: true },
-          });
-        }
-
         // ── Section headings: slide up from behind a mask ─────────────────
         revealMaskedHeadings();
 
