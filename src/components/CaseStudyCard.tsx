@@ -13,7 +13,7 @@ export default function CaseStudyCard({ study, layout = "stacked" }: Props) {
 
   return (
     <article
-      className={`flex flex-col gap-5 lg:gap-[30px] ${featured ? "lg:flex-row lg:items-center" : ""}`}
+      className={`flex flex-col gap-5 lg:gap-7.5 ${featured ? "lg:flex-row lg:items-center" : ""}`}
       data-animate="case-study"
     >
       {/* Image also links to the case study; hidden from AT/tab order to avoid a duplicate link */}
@@ -22,12 +22,12 @@ export default function CaseStudyCard({ study, layout = "stacked" }: Props) {
         tabIndex={-1}
         aria-hidden="true"
         data-cursor="view"
-        className={`group/image relative block aspect-[547/433] w-full overflow-hidden bg-divider ${
+        className={`group/image relative block aspect-547/433 w-full overflow-hidden bg-divider ${
           featured ? "lg:w-[48.84%] lg:shrink-0" : ""
         }`}
       >
         {/* Taller than the frame so the scroll parallax never shows an edge */}
-        <div className="absolute inset-x-0 -top-[5%] h-[110%]" data-animate="parallax">
+        <div className="absolute inset-x-0 top-[-5%] h-[110%]" data-animate="parallax">
           <Image
             src={study.image}
             alt={study.imageAlt}
@@ -42,13 +42,13 @@ export default function CaseStudyCard({ study, layout = "stacked" }: Props) {
         </div>
       </Link>
 
-      <div className={`flex flex-col gap-5 lg:gap-[30px] ${featured ? "lg:flex-1" : ""}`}>
+      <div className={`flex flex-col gap-5 lg:gap-7.5 ${featured ? "lg:flex-1" : ""}`}>
         <div className="flex flex-col gap-2">
           <p className="text-[14px] leading-[normal] text-accent">{study.eyebrow}</p>
           <h3 className="font-display text-[32px] leading-[normal] font-bold 2xl:text-[36px] 3xl:text-[40px]">
             {study.title}
           </h3>
-          <p className="max-w-[506px] text-[18px] leading-6 text-ink-soft 2xl:max-w-[560px] 3xl:max-w-[600px] 3xl:text-[20px] 3xl:leading-7">
+          <p className="max-w-126.5 text-[18px] leading-6 text-ink-soft 2xl:max-w-140 3xl:max-w-150 3xl:text-[20px] 3xl:leading-7">
             {study.description}
           </p>
         </div>

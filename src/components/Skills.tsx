@@ -6,7 +6,7 @@ import SectionHeading, { Accent } from "./SectionHeading";
 export default function Skills() {
   return (
     <section id="skills" data-animate="section">
-      <Container className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-16 xl:gap-[200px]">
+      <Container className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-16 xl:gap-50">
         <SectionHeading className="shrink-0">
           My <Accent>Skills</Accent>
         </SectionHeading>
@@ -18,10 +18,10 @@ export default function Skills() {
                 className="flex flex-col gap-5 leading-[normal] lg:flex-row lg:items-start lg:justify-between lg:gap-6"
                 data-animate="skill"
               >
-                <h3 className="max-w-[152px] font-display text-[24px] font-bold 3xl:max-w-[180px] 3xl:text-[28px]">
+                <h3 className="max-w-38 font-display text-[24px] font-bold 3xl:max-w-45 3xl:text-[28px]">
                   {skill.title}
                 </h3>
-                <div className="flex flex-col gap-4 lg:w-[350px] lg:shrink-0 2xl:w-[400px] 3xl:w-[440px]">
+                <div className="flex flex-col gap-4 lg:w-87.5 lg:shrink-0 2xl:w-100 3xl:w-110">
                   <p className="text-[14px] text-accent">{skill.tags}</p>
                   <p className="text-[18px] text-ink-soft">{skill.description}</p>
                 </div>

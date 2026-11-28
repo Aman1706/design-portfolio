@@ -14,7 +14,7 @@ export default function StatRing({ value, color }: { value: number; color: keyof
   const circumference = 2 * Math.PI * r;
 
   return (
-    <div className="relative size-[112px] shrink-0 lg:size-[128px]" data-animate="stat-ring" data-value={value}>
+    <div className="relative size-28 shrink-0 lg:size-32" data-animate="stat-ring" data-value={value}>
       <svg viewBox="0 0 128 128" className="size-full -rotate-90" aria-hidden="true">
         <circle cx="64" cy="64" r={r} fill="none" strokeWidth="12" className="stroke-pill-border" />
         <circle

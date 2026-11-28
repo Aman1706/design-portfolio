@@ -9,7 +9,7 @@ import { DIAGRAM_SIZES } from "./DiagramSection";
 function SubHeading({ chip, lead, aside }: { chip: string; lead: string; aside?: ReactNode }) {
   return (
     <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12" data-animate="reveal">
-      <div className="flex max-w-[835px] flex-col gap-3">
+      <div className="flex max-w-208.75 flex-col gap-3">
         <Chip variant="solid">{chip}</Chip>
         <h3 className="text-[20px] leading-[1.35] font-medium lg:text-[24px]">{lead}</h3>
       </div>
@@ -44,7 +44,7 @@ export default function Flows() {
               width={userFlow.legend.width}
               height={userFlow.legend.height}
               sizes="205px"
-              className="w-[180px] shrink-0 lg:w-[205px]"
+              className="w-45 shrink-0 lg:w-51.25"
             />
           }
         />

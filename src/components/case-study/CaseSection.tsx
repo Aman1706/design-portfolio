@@ -33,7 +33,7 @@ export default function CaseSection({
     <section
       id={id}
       aria-label={label}
-      className={`py-16 md:py-24 lg:py-[120px] 2xl:py-[140px] ${TONES[tone]}`}
+      className={`py-16 md:py-24 lg:py-30 2xl:py-35 ${TONES[tone]}`}
       data-cursor-tone={tone === "dark" ? "light" : undefined}
     >
       <Container className={`flex flex-col gap-10 lg:gap-12 ${className}`}>{children}</Container>

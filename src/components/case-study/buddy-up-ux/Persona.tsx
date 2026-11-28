@@ -14,16 +14,16 @@ export default function Persona() {
           <SectionIntro tone="dark" label={persona.label} title={persona.title} intro={persona.intro} />
 
           <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-14">
-            <figure className="flex flex-col items-center gap-[30px] lg:flex-1" data-animate="reveal">
+            <figure className="flex flex-col items-center gap-7.5 lg:flex-1" data-animate="reveal">
               <Image
                 src={persona.image.src}
                 alt={persona.image.alt}
                 width={persona.image.width}
                 height={persona.image.height}
                 sizes="(min-width: 1024px) 406px, 90vw"
-                className="aspect-[406/424] w-full max-w-[406px] rounded-[20px] object-cover"
+                className="aspect-406/424 w-full max-w-101.5 rounded-[20px] object-cover"
               />
-              <blockquote className="max-w-[520px] text-center text-[16px] leading-[1.5] text-on-dark-soft lg:text-[18px]">
+              <blockquote className="max-w-130 text-center text-[16px] leading-normal text-on-dark-soft lg:text-[18px]">
                 {persona.quote}
               </blockquote>
             </figure>
@@ -41,13 +41,13 @@ export default function Persona() {
                 ))}
               </ul>
               <div className="flex flex-col gap-3.5">
-                <h4 className="self-start rounded-[16px] bg-active px-4 py-1.5 text-[14px] leading-[normal] font-medium text-white">
+                <h4 className="self-start rounded-2xl bg-active px-4 py-1.5 text-[14px] leading-[normal] font-medium text-white">
                   Goals
                 </h4>
                 <BulletList items={persona.goals} />
               </div>
               <div className="flex flex-col gap-3.5">
-                <h4 className="self-start rounded-[16px] bg-accent-alt px-4 py-1.5 text-[14px] leading-[normal] font-medium text-white">
+                <h4 className="self-start rounded-2xl bg-accent-alt px-4 py-1.5 text-[14px] leading-[normal] font-medium text-white">
                   Pain points
                 </h4>
                 <BulletList items={persona.painPoints} />
@@ -59,7 +59,7 @@ export default function Persona() {
             {persona.cards.map((c) => (
               <div
                 key={c.kicker}
-                className="flex flex-col gap-2.5 rounded-[24px] bg-card-dark px-6 py-7 lg:px-8"
+                className="flex flex-col gap-2.5 rounded-3xl bg-card-dark px-6 py-7 lg:px-8"
                 data-animate="reveal"
               >
                 <p className="text-[12px] leading-[normal] font-medium tracking-[0.08em] text-accent-alt uppercase">
@@ -88,7 +88,7 @@ export default function Persona() {
               width={254}
               height={266}
               sizes="127px"
-              className="absolute top-1/2 left-1/2 hidden h-[133px] w-[127px] -translate-x-1/2 -translate-y-1/2 rounded-full object-cover md:block"
+              className="absolute top-1/2 left-1/2 hidden h-33.25 w-31.75 -translate-x-1/2 -translate-y-1/2 rounded-full object-cover md:block"
             />
 
             <div className="grid grid-cols-1 md:grid-cols-2">
@@ -96,8 +96,8 @@ export default function Persona() {
                 <div
                   key={quad.title}
                   className={`flex flex-col gap-3.5 border-surface/25 py-8 max-md:border-t md:px-6 md:py-6 lg:py-8 ${
-                    i % 2 === 0 ? "md:pr-[90px]" : "md:pl-[90px]"
-                  } ${i < 2 ? "md:pb-[90px]" : "md:pt-[90px]"}`}
+                    i % 2 === 0 ? "md:pr-22.5" : "md:pl-22.5"
+                  } ${i < 2 ? "md:pb-22.5" : "md:pt-22.5"}`}
                 >
                   <h3 className="text-[24px] leading-[normal] font-semibold lg:text-[26px]">{quad.title}</h3>
                   <ul className="flex flex-col gap-3.5">

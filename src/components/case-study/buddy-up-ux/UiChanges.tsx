@@ -16,10 +16,10 @@ export default function UiChanges() {
         <table className="w-full border-collapse text-left text-[15px] max-md:block">
           <thead className="max-md:sr-only">
             <tr className="text-[12px] tracking-[0.08em] text-ink-soft-alt uppercase">
-              <th scope="col" className="w-[240px] pt-5 pr-8 pb-4 font-medium">
+              <th scope="col" className="w-60 pt-5 pr-8 pb-4 font-medium">
                 {beforeCol}
               </th>
-              <th scope="col" className="w-[200px] pt-5 pr-8 pb-4 font-medium">
+              <th scope="col" className="w-50 pt-5 pr-8 pb-4 font-medium">
                 {afterCol}
               </th>
               <th scope="col" className="pt-5 pb-4 font-medium">
@@ -37,7 +37,7 @@ export default function UiChanges() {
                   {row.before}
                 </td>
                 <td className="leading-[1.45] font-semibold text-buddy md:py-6 md:pr-8 md:align-top">{row.after}</td>
-                <td className="leading-[1.5] text-on-dark-soft md:py-6 md:align-top">{row.why}</td>
+                <td className="leading-normal text-on-dark-soft md:py-6 md:align-top">{row.why}</td>
               </tr>
             ))}
           </tbody>

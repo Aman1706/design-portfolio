@@ -11,9 +11,9 @@ type Plan = Extract<Block, { kind: "plan" }>;
  */
 export default function PlanPanel({ plan, theme }: { plan: Plan; theme: PlatformTheme }) {
   return (
-    <div className="relative lg:mb-[90px]" data-animate="reveal">
+    <div className="relative lg:mb-22.5" data-animate="reveal">
       <div
-        className={`relative flex flex-col overflow-hidden rounded-[24px] px-6 pt-8 pb-44 text-white md:px-10 lg:block lg:h-[480px] lg:rounded-[32px] lg:p-0 ${theme.planGradient}`}
+        className={`relative flex flex-col overflow-hidden rounded-3xl px-6 pt-8 pb-44 text-white md:px-10 lg:block lg:h-120 lg:rounded-4xl lg:p-0 ${theme.planGradient}`}
       >
         {/* Decorative circles (Figma ellipses), as % of the 1120 × 480 panel */}
         <span
@@ -29,7 +29,7 @@ export default function PlanPanel({ plan, theme }: { plan: Plan; theme: Platform
           aria-hidden="true"
         />
 
-        <div className="relative flex max-w-[320px] flex-col gap-3 leading-[1.5] lg:absolute lg:top-16 lg:left-14 lg:w-[320px]">
+        <div className="relative flex max-w-[320px] flex-col gap-3 leading-normal lg:absolute lg:top-16 lg:left-14 lg:w-[320px]">
           {plan.step && (
             <p className={`flex items-center gap-2 text-[13px] font-semibold ${theme.planText}`}>
               <span
@@ -50,12 +50,12 @@ export default function PlanPanel({ plan, theme }: { plan: Plan; theme: Platform
           width={800}
           height={836}
           sizes="(min-width: 1024px) 300px, 50vw"
-          className="relative mx-auto mt-8 w-[55%] max-w-[240px] lg:absolute lg:top-[110px] lg:left-[37.5%] lg:mt-0 lg:w-[26.8%] lg:max-w-none"
+          className="relative mx-auto mt-8 w-[55%] max-w-60 lg:absolute lg:top-27.5 lg:left-[37.5%] lg:mt-0 lg:w-[26.8%] lg:max-w-none"
         />
       </div>
 
       {/* The phone hangs off the bottom of the panel */}
-      <div className="relative z-10 mx-auto -mt-36 w-[52%] max-w-[232px] lg:absolute lg:top-16 lg:right-[5%] lg:mt-0 lg:w-[20.7%] lg:max-w-none">
+      <div className="relative z-10 mx-auto -mt-36 w-[52%] max-w-58 lg:absolute lg:top-16 lg:right-[5%] lg:mt-0 lg:w-[20.7%] lg:max-w-none">
         <ZoomableImage image={plan.phone} fit sizes="(min-width: 1024px) 240px, 52vw" />
       </div>
     </div>
