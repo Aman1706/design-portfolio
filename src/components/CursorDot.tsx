@@ -27,7 +27,8 @@ const TONE_TOKENS: Record<Tone, string> = {
 
 /**
  * Red dot that trails the native cursor (which stays visible). Over links/buttons it opens into
- * a ring; over elements marked `data-cursor="view"` it becomes a "View" badge. Inside elements
+ * a ring; over elements marked `data-cursor="view"` it becomes a "View" badge, and inside
+ * `data-cursor="plain"` (case-study images) it stays a plain dot. Inside elements
  * marked `data-cursor-tone="light"` (dark backgrounds) it uses the brighter red; inside
  * `data-cursor-tone="cream"` (red backgrounds) it turns cream.
  * Only active on fine pointers with hover and when motion is allowed; otherwise never shown.
@@ -94,11 +95,13 @@ export default function CursorDot() {
         // Pointer events stop at an iframe (the embedded prototype), so hide rather than freeze at its edge.
         if (target.tagName === "IFRAME") return onLeave();
         update(
-          target.closest("[data-cursor='view']")
-            ? "view"
-            : target.closest("a, button, [role='button']")
-              ? "link"
-              : "default",
+          target.closest("[data-cursor='plain']")
+            ? "default"
+            : target.closest("[data-cursor='view']")
+              ? "view"
+              : target.closest("a, button, [role='button']")
+                ? "link"
+                : "default",
           (target.closest("[data-cursor-tone]")?.getAttribute("data-cursor-tone") as Tone | null) ?? "dark",
         );
       };
