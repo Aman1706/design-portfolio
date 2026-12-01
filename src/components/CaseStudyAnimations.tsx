@@ -8,6 +8,9 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
  * titles, a run-once fade-up for every `data-animate="reveal"` block, and stats that draw/count up.
  * Hidden states live in globals.css; nothing runs under reduced motion.
  */
+/** Seconds after the last scroll before the reading-progress line fades out. */
+const PROGRESS_IDLE = 0.8;
+
 export default function CaseStudyAnimations() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -19,12 +22,33 @@ export default function CaseStudyAnimations() {
       // Everything below is scroll-triggered: set up once the route's scroll position has settled.
       // Until then the CSS pre-animation state keeps these targets hidden.
       return onNextFrame(context, () => {
-        // ── Reading progress along the navbar's bottom border ──
-        gsap.fromTo(
-          sel("progress"),
-          { scaleX: 0 },
-          { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } },
-        );
+        // ── Reading progress below the navbar: only shown while scrolling ──
+        // All matches: Next keeps the previous page mounted (hidden), so the first match may be its line
+        const progress = gsap.utils.toArray<HTMLElement>(sel("progress"));
+        if (progress.length) {
+          const hide = gsap
+            .delayedCall(PROGRESS_IDLE, () => {
+              gsap.to(progress, { opacity: 0, duration: 0.4, overwrite: "auto" });
+            })
+            .pause();
+          gsap.fromTo(
+            progress,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              ease: "none",
+              scrollTrigger: {
+                start: 0,
+                end: "max",
+                scrub: 0.3,
+                onUpdate: () => {
+                  gsap.to(progress, { opacity: 1, duration: 0.2, overwrite: "auto" });
+                  hide.restart(true);
+                },
+              },
+            },
+          );
+        }
 
         // ── Section titles: slide up from behind their mask ──
         revealMaskedHeadings();

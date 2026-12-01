@@ -72,19 +72,31 @@ export default function PageAnimations() {
         // ── Section headings: slide up from behind a mask ─────────────────
         revealMaskedHeadings();
 
-        // ── Skill + certificate rows: fade up, dividers draw left → right ─
+        // ── Hero avatar: parallax, scrolls 10% faster than the page (Framer speed 110) ──
+        const hero = document.querySelector<HTMLElement>(sel("hero"));
+        const avatar = hero?.querySelector(sel("hero-parallax"));
+        if (hero && avatar) {
+          gsap.fromTo(
+            avatar,
+            { y: 0 },
+            {
+              // 10% of the scroll distance until the hero has left the top of the window
+              y: () => -0.1 * (hero.offsetTop + hero.offsetHeight),
+              ease: "none",
+              scrollTrigger: { trigger: hero, start: 0, end: "bottom top", scrub: true, invalidateOnRefresh: true },
+            },
+          );
+        }
+
+        // ── Skill + certificate cards: fade up in turn ────────────────────
         gsap.utils.toArray<HTMLElement>(sel("list")).forEach((list) => {
           const tl = gsap.timeline();
           playOnceInView(list, tl);
           tl.fromTo(
             list.querySelectorAll(`${sel("skill")}, ${sel("certificate")}`),
             { y: 24, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, stagger: 0.08 },
-          ).fromTo(
-            list.querySelectorAll(sel("divider")),
-            { scaleX: 0, autoAlpha: 1 },
-            { scaleX: 1, duration: 1, stagger: 0.08, ease: "power2.inOut" },
-            0.1,
+            // clearProps: GSAP leaves inline `scale: none` etc., which would block the certificates' hover grow
+            { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.08, clearProps: "transform" },
           );
         });
 
@@ -104,26 +116,13 @@ export default function PageAnimations() {
           );
         }
 
-        // ── Case studies: cards fade up, images drift gently (parallax) ───
-        gsap.utils.toArray<HTMLElement>(sel("case-study")).forEach((card) => {
+        // ── Case studies: the gallery fades up as one block ───────────────
+        gsap.utils.toArray<HTMLElement>(sel("case-study")).forEach((gallery) => {
           gsap.fromTo(
-            card,
+            gallery,
             { y: 40, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 1, scrollTrigger: { trigger: card, start: REVEAL_START, once: true } },
+            { y: 0, autoAlpha: 1, duration: 1, scrollTrigger: { trigger: gallery, start: REVEAL_START, once: true } },
           );
-
-          const layer = card.querySelector(sel("parallax"));
-          if (layer) {
-            gsap.fromTo(
-              layer,
-              { yPercent: -4 },
-              {
-                yPercent: 4,
-                ease: "none",
-                scrollTrigger: { trigger: layer.parentElement, start: "top bottom", end: "bottom top", scrub: true },
-              },
-            );
-          }
         });
 
         // Fonts swapping in can shift layout; recalc trigger positions once they're ready

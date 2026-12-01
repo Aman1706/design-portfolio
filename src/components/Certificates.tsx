@@ -1,6 +1,6 @@
+import Image from "next/image";
 import { certificates } from "@/data/content";
 import Container from "./Container";
-import Divider from "./Divider";
 import SectionHeading, { Accent } from "./SectionHeading";
 
 export default function Certificates() {
@@ -11,26 +11,29 @@ export default function Certificates() {
           <Accent>Certificates</Accent> Achieved
         </SectionHeading>
 
-        <ul className="relative flex flex-col" data-animate="list">
-          <Divider position="top" />
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2" data-animate="list">
           {certificates.map((cert) => (
-            <li key={cert.title} className="relative py-5 lg:py-10">
-              <div
-                className="flex flex-col gap-2 leading-[normal] lg:flex-row lg:items-center lg:justify-between lg:gap-6"
-                data-animate="certificate"
-              >
-                <h3 className="max-w-[320px] font-display text-[24px] font-bold lg:w-[320px] 3xl:w-95 3xl:max-w-95 3xl:text-[28px]">
+            <li
+              key={cert.title}
+              // Grows slightly on hover (`scale`, not `transform`, so it doesn't fight the GSAP reveal)
+              className="flex items-center gap-5 rounded-[22px] border border-ink/8 bg-card py-2.5 pr-6 pl-2.5 transition-[scale] duration-300 ease-out hover:scale-[1.02] motion-reduce:transition-none"
+              data-animate="certificate"
+            >
+              <Image
+                src={cert.logo}
+                alt=""
+                width={112}
+                height={112}
+                className="size-20 shrink-0 rounded-[14px] border border-ink/6 object-cover md:size-28"
+              />
+              <div className="flex min-w-0 flex-col gap-2">
+                <h3 className="font-display text-[20px] leading-[1.2] font-bold md:text-[22px] 3xl:text-[24px]">
                   {cert.title}
                 </h3>
-                {/* Fixed-width box (98px in Figma) so issuers share a left edge across rows */}
-                <p className="text-[20px] tracking-[-0.8px] text-ink-soft lg:w-[5em] lg:shrink-0 lg:whitespace-nowrap 3xl:text-[22px]">
-                  {cert.issuer}
-                </p>
-                <p className="text-[20px] tracking-[-0.8px] text-ink-soft lg:w-60.75 lg:shrink-0 3xl:w-67.5 3xl:text-[22px]">
-                  {cert.date}
+                <p className="text-[16px] leading-[1.4] text-ink-soft">
+                  {cert.issuer} · {cert.date}
                 </p>
               </div>
-              <Divider position="bottom" />
             </li>
           ))}
         </ul>

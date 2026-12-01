@@ -2,10 +2,18 @@ import Image from "next/image";
 import { externalLinks, footerPages, site } from "@/data/content";
 import Container from "./Container";
 import CopyEmail from "./CopyEmail";
+import TopoLines from "./TopoLines";
 
 export default function Footer() {
   return (
-    <footer id="contact" className="bg-ink text-surface" data-animate="footer" data-cursor-tone="light">
+    <footer
+      id="contact"
+      className="relative isolate bg-ink text-surface"
+      data-animate="footer"
+      data-cursor-tone="light"
+    >
+      {/* Contour lines run full width, like the dark background */}
+      <TopoLines opacity={0.22} seed={23} className="absolute inset-0 -z-10 text-ember" />
       <Container className="flex flex-col gap-10 py-5 lg:py-10 2xl:gap-12 2xl:py-14">
         {/* Email CTA */}
         <div className="flex flex-col gap-4.5">

@@ -16,6 +16,8 @@
   --color-active: #3fb950;
   --color-white: #ffffff;
   --color-pill-border: #3a352f;
+  --color-card: #faf9f6; /* skill, case-study and certificate cards */
+  --color-ember: #d62818; /* footer contour lines */
 
   /* Buddy Up case studies (Figma file "Buddy Up Case Studies") */
   --color-buddy: #2e81f6;
@@ -37,6 +39,22 @@
 
   /* Extra breakpoint for large monitors (Tailwind's 2xl = 1536px is the step before it) */
   --breakpoint-3xl: 120rem; /* 1920px */
+
+  /* Hero avatar: rocks 0 → 5° and back (Framer loop effect, slowed from 0.8s linear so it stays calm) */
+  --animate-tilt: tilt 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  @keyframes tilt {
+    to {
+      transform: rotate(5deg);
+    }
+  }
+
+  /* Tools logos: each one bobs up and tilts, back and forth (per-logo rise/tilt vars and duration set in Tools.tsx) */
+  --animate-bob: bob 3s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  @keyframes bob {
+    to {
+      transform: translateY(var(--bob-y, -8px)) rotate(var(--bob-rotate, 3deg));
+    }
+  }
 
   /* Tools logo strip, moving left to right: the track holds two identical halves, so -50% → 0 loops seamlessly */
   --animate-marquee: marquee var(--marquee-duration, 60s) linear infinite;

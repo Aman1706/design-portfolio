@@ -1,10 +1,17 @@
 import Image from "next/image";
 import { hero, site } from "@/data/content";
 import Container from "./Container";
+import TopoLines from "./TopoLines";
 
 export default function Hero() {
   return (
-    <section id="top" aria-label="Introduction" data-animate="hero">
+    <section id="top" aria-label="Introduction" className="relative isolate" data-animate="hero">
+      {/* Drifting contour lines, full width (background texture, so it bleeds past the content edges); reaches up through the gap to the navbar */}
+      <TopoLines
+        opacity={0.18}
+        seed={7}
+        className="absolute inset-x-0 -top-15 bottom-0 -z-10 text-accent md:-top-22.5 lg:-top-30 2xl:-top-35 3xl:-top-40"
+      />
       <Container className="flex flex-col gap-10 pb-10 lg:gap-20 lg:pb-20 2xl:gap-24 3xl:gap-28">
         {/* Headline: avatar sits above on mobile, to the right on desktop */}
         <div className="flex flex-col-reverse items-start gap-7.5 lg:flex-row lg:justify-between">
@@ -25,22 +32,28 @@ export default function Hero() {
               </span>
             </span>
           </h1>
-          <Image
-            src="/images/avatar.webp"
-            alt={`Portrait of ${site.name}`}
-            width={306}
-            height={306}
-            preload
-            sizes="(min-width: 1920px) 306px, (min-width: 1536px) 266px, (min-width: 1024px) 226px, 186px"
-            className="size-46.5 shrink-0 object-cover lg:size-[clamp(186px,17.66vw,226px)] 2xl:size-66.5 3xl:size-76.5"
-            data-animate="hero-avatar"
-          />
+          {/* Three layers so their transforms don't clash: scroll parallax (PageAnimations),
+              a constant rock (CSS animate-tilt), and the load-in scale (PageAnimations) on the image */}
+          <div className="shrink-0" data-animate="hero-parallax">
+            <div className="animate-tilt motion-reduce:animate-none">
+              <Image
+                src="/images/avatar.webp"
+                alt={`Portrait of ${site.name}`}
+                width={306}
+                height={306}
+                preload
+                sizes="(min-width: 1920px) 306px, (min-width: 1536px) 266px, (min-width: 1024px) 226px, 186px"
+                className="size-46.5 shrink-0 object-cover lg:size-[clamp(186px,17.66vw,226px)] 2xl:size-66.5 3xl:size-76.5"
+                data-animate="hero-avatar"
+              />
+            </div>
+          </div>
         </div>
 
         {/* Description: tagline first on mobile, location left / tagline right on desktop */}
         <div className="flex flex-col gap-5 lg:flex-row-reverse lg:items-start lg:justify-between lg:gap-10">
           <p
-            className="max-w-140 text-[20px] leading-[normal] lg:max-w-168.75 lg:text-[36px] 2xl:max-w-192.5 2xl:text-[40px] 3xl:max-w-215 3xl:text-[44px]"
+            className="max-w-140 text-[18px] leading-[normal] lg:max-w-168.75 lg:text-[32px] 2xl:max-w-192.5 2xl:text-[36px] 3xl:max-w-215 3xl:text-[40px]"
             data-animate="hero-text"
           >
             {hero.tagline.before}
