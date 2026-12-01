@@ -107,7 +107,8 @@ export const caseStudies: CaseStudy[] = [
     description:
       "Researched why teens and young adults drop learning goals, cut the app to three features, then tested it with real users.",
     image: "/images/case-ux.webp",
-    imageAlt: "A framed Buddy Up poster reading “12 ideas. 3 features.” above a sunlit desk with books and pencils",
+    imageAlt:
+      "A wireframe of the Buddy Up home screen on an orange desk, its stats section crossed out in red pen and a sticky note reading “3/3 users finished every task”",
     href: "/case-studies/buddy-up",
   },
   {
@@ -117,7 +118,7 @@ export const caseStudies: CaseStudy[] = [
       "Built to Apple's HIG: dashboards became points and streaks, and extra features were cut so the app stays light.",
     image: "/images/case-ios.webp",
     imageAlt:
-      "An iPhone showing the Buddy Up home screen on a blue desk beside a wireframe notebook, pencil and coffee",
+      "An iPhone showing the Buddy Up home screen, with today's tracks and progress, on a blue desk beside a notebook and pencil",
     href: "/case-studies/buddy-up-ios",
   },
   {
@@ -127,7 +128,7 @@ export const caseStudies: CaseStudy[] = [
       "The same app on Android: a two-colour purple palette, Noto Sans, and native parts like the FAB and snackbars.",
     image: "/images/case-android.webp",
     imageAlt:
-      "An Android phone showing the Buddy Up community feed on a purple desk beside headphones and a highlighter",
+      "An Android phone showing the Buddy Up community feed on a purple desk beside a guitar pick, headphones and a marker",
     href: "/case-studies/buddy-up-android",
   },
 ];
