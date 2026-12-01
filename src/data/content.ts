@@ -107,7 +107,8 @@ export const caseStudies: CaseStudy[] = [
     description:
       "Researched why teens and young adults drop learning goals, cut the app to three features, then tested it with real users.",
     image: "/images/case-ux.webp",
-    imageAlt: "A framed Buddy Up poster reading “12 ideas. 3 features.” above a sunlit desk with books and pencils",
+    imageAlt:
+      "A wireframe of the Buddy Up home screen on an orange desk, its stats section crossed out in red pen and a sticky note reading “3/3 users finished every task”",
     href: "/case-studies/buddy-up",
   },
   {
