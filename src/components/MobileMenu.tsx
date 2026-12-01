@@ -1,6 +1,7 @@
 "use client";
 
 import { type MouseEvent, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { navLinks, site } from "@/data/content";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { scrollToHash } from "@/lib/smooth-scroll";
@@ -79,7 +80,11 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
 
   if (!rendered) return null;
 
-  return (
+  // Portaled to <body>: the navbar <header> is translated (hide on scroll), and a transformed
+  // ancestor becomes the containing block for `position: fixed`, so inside it the overlay would
+  // only cover the header and the links would spill over the page. (`rendered` only turns true
+  // after a click, so `document` always exists here.)
+  return createPortal(
     <div
       ref={ref}
       id="mobile-menu"
@@ -122,6 +127,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
       <a href={`mailto:${site.email}`} className="mt-auto text-[18px] text-ink-soft">
         {site.email}
       </a>
-    </div>
+    </div>,
+    document.body,
   );
 }
