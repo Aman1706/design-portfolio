@@ -81,7 +81,7 @@ export type Tool = { name: string; icon: string; width: number; height: number }
 
 /** width/height are the SVGs' intrinsic sizes from Figma. */
 export const tools: Tool[] = [
-  { name: "Figma", icon: "/icons/figma.svg", width: 104, height: 104 },
+  { name: "Figma", icon: "/icons/figma.svg", width: 69.333, height: 104 },
   { name: "Framer", icon: "/icons/framer.svg", width: 104, height: 104 },
   { name: "Claude", icon: "/icons/claude.svg", width: 104, height: 104 },
   { name: "React", icon: "/icons/react.svg", width: 104, height: 92.493 },

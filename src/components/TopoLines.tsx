@@ -225,6 +225,120 @@ export default function TopoLines({ opacity, seed, className = "" }: Props) {
       cols = Math.ceil(w / CELL) + 1;
       rows = Math.ceil(h / CELL) + 1;
       field = new Float32Array(cols * rows);
+      const edges = cols * rows * 2;
+      ptX = new Float32Array(edges);
+      ptY = new Float32Array(edges);
+      link = new Int32Array(edges * 2).fill(-1);
+      seen = new Uint8Array(edges);
+    };
+
+    /**
+     * Contour crossings live on grid edges, and each edge is shared by the two cells beside it, so a cell's
+     * segments join its neighbours' end to end. Edge ids: horizontal edge (top of cell x,y) = 2·(y·cols + x),
+     * vertical edge (left of cell x,y) = that + 1. Per level we link each edge to the (at most two) others it
+     * connects to, walk the links into whole lines, and draw those as smooth curves through the crossings
+     * (rather than one straight 10px piece per cell, which showed as small kinks).
+     */
+    let ptX = new Float32Array(0);
+    let ptY = new Float32Array(0);
+    let link = new Int32Array(0); // two slots per edge: linked edge ids, -1 = none
+    let seen = new Uint8Array(0);
+    const touched: number[] = [];
+    const lineX: number[] = [];
+    const lineY: number[] = [];
+
+    const connect = (e1: number, e2: number) => {
+      for (const [from, to] of [
+        [e1, e2],
+        [e2, e1],
+      ]) {
+        if (link[from * 2] === -1) {
+          link[from * 2] = to;
+          touched.push(from);
+        } else link[from * 2 + 1] = to;
+      }
+    };
+
+    /** Smooth curve through the points: quadratic segments between midpoints, with each point as the control. */
+    const strokeLine = (closed: boolean) => {
+      const n = lineX.length;
+      if (n < 2) return;
+      if (closed && n > 2) {
+        ctx.moveTo((lineX[n - 1] + lineX[0]) / 2, (lineY[n - 1] + lineY[0]) / 2);
+        for (let i = 0; i < n; i++) {
+          const j = (i + 1) % n;
+          ctx.quadraticCurveTo(lineX[i], lineY[i], (lineX[i] + lineX[j]) / 2, (lineY[i] + lineY[j]) / 2);
+        }
+        return;
+      }
+      ctx.moveTo(lineX[0], lineY[0]);
+      for (let i = 1; i < n - 1; i++) {
+        ctx.quadraticCurveTo(lineX[i], lineY[i], (lineX[i] + lineX[i + 1]) / 2, (lineY[i] + lineY[i + 1]) / 2);
+      }
+      ctx.lineTo(lineX[n - 1], lineY[n - 1]);
+    };
+
+    /** Follows links from `start` (an open end, or any edge of a closed loop), collecting points into the line. */
+    const walk = (start: number) => {
+      lineX.length = 0;
+      lineY.length = 0;
+      let prev = -1;
+      let cur = start;
+      while (cur !== -1 && !seen[cur]) {
+        seen[cur] = 1;
+        lineX.push(ptX[cur]);
+        lineY.push(ptY[cur]);
+        const a = link[cur * 2];
+        const b = link[cur * 2 + 1];
+        const next = a !== prev && !seen[a] ? a : b !== prev && b !== -1 && !seen[b] ? b : -1;
+        prev = cur;
+        cur = next;
+      }
+      // Closed if the last point links back to the start
+      const last = prev;
+      strokeLine(lineX.length > 2 && (link[last * 2] === start || link[last * 2 + 1] === start));
+    };
+
+    const traceLevel = (level: number) => {
+      const edge = (e: number, x: number, y: number) => {
+        // e: 0 top, 1 right, 2 bottom, 3 left of cell (x, y)
+        const ex = e === 1 ? x + 1 : x;
+        const ey = e === 2 ? y + 1 : y;
+        const id = (ey * cols + ex) * 2 + (e === 1 || e === 3 ? 1 : 0);
+        if (link[id * 2] === -1) {
+          // First time this edge is hit: work out where the contour crosses it
+          const i = ey * cols + ex;
+          if (e === 0 || e === 2) {
+            const v0 = field[i];
+            ptX[id] = ex * CELL + CELL * ((level - v0) / (field[i + 1] - v0));
+            ptY[id] = ey * CELL;
+          } else {
+            const v0 = field[i];
+            ptX[id] = ex * CELL;
+            ptY[id] = ey * CELL + CELL * ((level - v0) / (field[i + cols] - v0));
+          }
+        }
+        return id;
+      };
+      for (let y = 0; y < rows - 1; y++) {
+        for (let x = 0; x < cols - 1; x++) {
+          const a = field[y * cols + x];
+          const b = field[y * cols + x + 1];
+          const c = field[(y + 1) * cols + x + 1];
+          const d = field[(y + 1) * cols + x];
+          const segs = CASES[(a > level ? 8 : 0) | (b > level ? 4 : 0) | (c > level ? 2 : 0) | (d > level ? 1 : 0)];
+          for (let s = 0; s < segs.length; s += 2) connect(edge(segs[s], x, y), edge(segs[s + 1], x, y));
+        }
+      }
+      // Open lines first (they start at the canvas edge), then whatever is left are closed loops
+      for (const e of touched) if (!seen[e] && link[e * 2 + 1] === -1) walk(e);
+      for (const e of touched) if (!seen[e]) walk(e);
+      for (const e of touched) {
+        link[e * 2] = -1;
+        link[e * 2 + 1] = -1;
+        seen[e] = 0;
+      }
+      touched.length = 0;
     };
 
     const draw = (time: number) => {
@@ -246,33 +360,7 @@ export default function TopoLines({ opacity, seed, className = "" }: Props) {
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       ctx.beginPath();
-      for (let l = 0; l < LINES; l++) {
-        const level = -0.85 + (1.7 * (l + 0.5)) / LINES;
-        for (let y = 0; y < rows - 1; y++) {
-          for (let x = 0; x < cols - 1; x++) {
-            const a = field[y * cols + x];
-            const b = field[y * cols + x + 1];
-            const c = field[(y + 1) * cols + x + 1];
-            const d = field[(y + 1) * cols + x];
-            const segs = CASES[(a > level ? 8 : 0) | (b > level ? 4 : 0) | (c > level ? 2 : 0) | (d > level ? 1 : 0)];
-            if (segs.length === 0) continue;
-            const x0 = x * CELL;
-            const y0 = y * CELL;
-            const pt = (e: number): [number, number] => {
-              if (e === 0) return [x0 + CELL * ((level - a) / (b - a)), y0];
-              if (e === 1) return [x0 + CELL, y0 + CELL * ((level - b) / (c - b))];
-              if (e === 2) return [x0 + CELL * ((level - d) / (c - d)), y0 + CELL];
-              return [x0, y0 + CELL * ((level - a) / (d - a))];
-            };
-            for (let s = 0; s < segs.length; s += 2) {
-              const [x1, y1] = pt(segs[s]);
-              const [x2, y2] = pt(segs[s + 1]);
-              ctx.moveTo(x1, y1);
-              ctx.lineTo(x2, y2);
-            }
-          }
-        }
-      }
+      for (let l = 0; l < LINES; l++) traceLevel(-0.85 + (1.7 * (l + 0.5)) / LINES);
       ctx.stroke();
       ctx.globalAlpha = 1;
     };
