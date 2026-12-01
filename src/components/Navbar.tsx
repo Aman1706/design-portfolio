@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { navLinks, site } from "@/data/content";
 import Container from "./Container";
 import MobileMenu from "./MobileMenu";
@@ -9,12 +9,18 @@ import MobileMenu from "./MobileMenu";
 /** `progress` adds a reading-progress line along the bottom border (case studies; driven by CaseStudyAnimations). */
 export default function Navbar({ progress = false }: { progress?: boolean }) {
   const [open, setOpen] = useState(false);
+  const hidden = useHideOnScroll(open);
 
   return (
     // The header's background stays solid while its contents fade in (data-animate="nav" is on <nav>):
     // when the page loads scrolled (back button, /#section links) a fading header would let the
     // content underneath show through.
-    <header className="sticky top-0 z-40 bg-surface pt-3.75 md:pt-0">
+    // Slides up out of view while scrolling down; back on any scroll up, near the top, or when focused
+    <header
+      className={`sticky top-0 z-40 bg-surface pt-3.75 transition-transform duration-300 ease-out focus-within:translate-y-0 motion-reduce:transition-none md:pt-0 ${
+        hidden ? "-translate-y-full" : "translate-y-0"
+      }`}
+    >
       <Container>
         <nav
           aria-label="Primary"
@@ -24,7 +30,9 @@ export default function Navbar({ progress = false }: { progress?: boolean }) {
           {progress && (
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-0 bg-accent"
+              // Just below the nav, so it stays at the top of the window when the header slides away.
+              // Hidden until you scroll (faded in/out by CaseStudyAnimations).
+              className="absolute inset-x-0 top-[calc(100%+1px)] h-0.5 origin-left scale-x-0 bg-accent opacity-0"
               data-animate="progress"
             />
           )}
@@ -67,4 +75,38 @@ export default function Navbar({ progress = false }: { progress?: boolean }) {
       <MobileMenu open={open} onClose={() => setOpen(false)} />
     </header>
   );
+}
+
+/** Scrolled less than this from the top, the navbar always shows. */
+const SHOW_NEAR_TOP = 120;
+/** Ignore scroll jitter smaller than this (px) before switching direction. */
+const THRESHOLD = 6;
+
+/** True while the user is scrolling down past the top of the page (never while `paused`, e.g. the menu is open). */
+function useHideOnScroll(paused: boolean) {
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    let lastY = window.scrollY;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      if (y < SHOW_NEAR_TOP) setHidden(false);
+      else if (Math.abs(y - lastY) < THRESHOLD) return;
+      else setHidden(y > lastY);
+      lastY = y;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [paused]);
+
+  return hidden && !paused;
 }

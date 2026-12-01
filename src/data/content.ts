@@ -90,17 +90,19 @@ export const tools: Tool[] = [
 ];
 
 export type CaseStudy = {
-  eyebrow: string;
+  /** Small uppercase label above the title. */
+  label: string;
   title: string;
+  /** Shown in the phone accordion when the card is open. */
   description: string;
   image: string;
   imageAlt: string;
   href: string;
 };
 
-export const caseStudies: { featured: CaseStudy; platforms: CaseStudy[] } = {
-  featured: {
-    eyebrow: "UX case study",
+export const caseStudies: CaseStudy[] = [
+  {
+    label: "UX case study",
     title: "Buddy Up",
     description:
       "Researched why teens and young adults drop learning goals, cut the app to three features, then tested it with real users.",
@@ -108,37 +110,42 @@ export const caseStudies: { featured: CaseStudy; platforms: CaseStudy[] } = {
     imageAlt: "A framed Buddy Up poster reading “12 ideas. 3 features.” above a sunlit desk with books and pencils",
     href: "/case-studies/buddy-up",
   },
-  platforms: [
-    {
-      eyebrow: "UI case study · iOS",
-      title: "Buddy Up for iOS",
-      description:
-        "Built to Apple's HIG: dashboards became points and streaks, and extra features were cut so the app stays light.",
-      image: "/images/case-ios.webp",
-      imageAlt:
-        "An iPhone showing the Buddy Up home screen on a blue desk beside a wireframe notebook, pencil and coffee",
-      href: "/case-studies/buddy-up-ios",
-    },
-    {
-      eyebrow: "UI case study · Android",
-      title: "Buddy Up for Android",
-      description:
-        "The same app on Android: a two-colour purple palette, Noto Sans, and native parts like the FAB and snackbars.",
-      image: "/images/case-android.webp",
-      imageAlt:
-        "An Android phone showing the Buddy Up community feed on a purple desk beside headphones and a highlighter",
-      href: "/case-studies/buddy-up-android",
-    },
-  ],
-};
+  {
+    label: "iOS deep dive",
+    title: "Buddy Up for iOS",
+    description:
+      "Built to Apple's HIG: dashboards became points and streaks, and extra features were cut so the app stays light.",
+    image: "/images/case-ios.webp",
+    imageAlt:
+      "An iPhone showing the Buddy Up home screen on a blue desk beside a wireframe notebook, pencil and coffee",
+    href: "/case-studies/buddy-up-ios",
+  },
+  {
+    label: "Android deep dive",
+    title: "Buddy Up for Android",
+    description:
+      "The same app on Android: a two-colour purple palette, Noto Sans, and native parts like the FAB and snackbars.",
+    image: "/images/case-android.webp",
+    imageAlt:
+      "An Android phone showing the Buddy Up community feed on a purple desk beside headphones and a highlighter",
+    href: "/case-studies/buddy-up-android",
+  },
+];
 
-export type Certificate = { title: string; issuer: string; date: string };
+/** `logo` is a square image shown at 112px (stored at 240px). */
+export type Certificate = { title: string; issuer: string; date: string; logo: string };
 
 export const certificates: Certificate[] = [
-  { title: "AI Powered UI/UX Design Course", issuer: "DesignBoat", date: "Nov 2026" },
+  {
+    title: "AI Powered UI/UX Design Course",
+    issuer: "DesignBoat",
+    date: "Dec 2026",
+    logo: "/images/certificates/designboat.webp",
+  },
   {
     title: "Claude Certified Architect, Foundations",
     issuer: "Anthropic",
-    date: "Aug 2026 · valid to Aug 2027",
+    date: "Aug 2026",
+    logo: "/images/certificates/anthropic.webp",
   },
 ];

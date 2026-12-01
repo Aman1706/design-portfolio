@@ -1,9 +1,7 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="104" height="104" viewBox="0 0 104 104" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Figma">
-<path id="Vector" d="M52 51.9999C52 44.8204 57.8204 38.9999 65 38.9999C72.1796 38.9999 78 44.8204 78 51.9999C78 59.1795 72.1796 64.9999 65 64.9999C57.8204 64.9999 52 59.1795 52 51.9999Z" fill-rule="evenodd" clip-rule="evenodd" fill="#1ABCFE"/>
-<path id="Vector_2" d="M26 78C26 70.8204 31.8202 65 39 65H52V78C52 85.1796 46.1795 91 39 91C31.8202 91 26 85.1796 26 78Z" fill-rule="evenodd" clip-rule="evenodd" fill="#0ACF83"/>
-<path id="Vector_3" d="M59 13V39H72C79.1796 39 85 33.1796 85 26C85 18.8203 79.1796 13 72 13H59Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FF7262"/>
-<path id="Vector_4" d="M26 26C26 33.1795 31.8202 39 39 39H52V13H39C31.8202 13 26 18.8203 26 26Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F24E1E"/>
-<path id="Vector_5" d="M26 51.9999C26 59.1795 31.8202 64.9999 39 64.9999H52V38.9999H39C31.8202 38.9999 26 44.8204 26 51.9999Z" fill-rule="evenodd" clip-rule="evenodd" fill="#A259FF"/>
-</g>
+<svg width="104" height="104" viewBox="112 240 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M312 840C312 784.772 356.772 740 412 740H512V840C512 895.228 467.228 940 412 940C356.772 940 312 895.228 312 840Z" fill="#24CB71"/>
+<path d="M512 340V540H612C667.228 540 712 495.228 712 440C712 384.772 667.228 340 612 340H512Z" fill="#FF7237"/>
+<path d="M611.167 740C666.395 740 711.167 695.228 711.167 640C711.167 584.772 666.395 540 611.167 540C555.939 540 511.167 584.772 511.167 640C511.167 695.228 555.939 740 611.167 740Z" fill="#00B6FF"/>
+<path d="M312 440C312 495.228 356.772 540 412 540H512V340H412C356.772 340 312 384.772 312 440Z" fill="#FF3737"/>
+<path d="M312 640C312 695.228 356.772 740 412 740H512V540H412C356.772 540 312 584.772 312 640Z" fill="#874FFF"/>
 </svg>

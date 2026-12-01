@@ -1,6 +1,14 @@
 @import "tailwindcss";
 @import "../styles/theme.css";
 
+/* Tools logo bob size (multiplies --bob-y/--bob-rotate in the bob keyframes). Registered so it can
+   transition: a hovered logo's bob grows and settles smoothly instead of jumping. */
+@property --bob-amp {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
 @layer base {
   /* No `scroll-behavior: smooth`: Chromium would animate the fragment scroll on page load
      (/#section links), which ScrollTrigger's first refresh then cancels near the top. In-page
@@ -112,7 +120,6 @@
       [data-animate="hero-text"],
       [data-animate="skill"],
       [data-animate="certificate"],
-      [data-animate="divider"],
       [data-animate="tools"],
       [data-animate="case-study"],
       [data-animate="reveal"]

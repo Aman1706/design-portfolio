@@ -11,4 +11,7 @@
     // Unknown paths get Next's 404 page with a 404 status.
     "not_found_handling": "404-page",
   },
+  // Required by `wrangler preview`, the deploy command Workers Builds runs for non-main branches (PR previews).
+  // Empty is fine: assets and compatibility settings above apply to previews too.
+  "previews": {},
 }
