@@ -5,6 +5,7 @@ import type { CaseImage } from "@/data/case-studies/types";
  * An exported Figma diagram that fits its column and opens full-size in the page's `Lightbox`
  * (mounted by `CaseStudyShell`) on click/tap. The image travels in `data-zoom-*` attributes, so
  * this stays a server component.
+ * The cursor dot stays a plain dot over it (`data-cursor="plain"`): the zoom-in cursor is enough.
  * `fit` is for tall, narrow images (wireframes, phones): shown whole, scaled to the viewport height.
  */
 export default function ZoomableImage({
@@ -25,7 +26,7 @@ export default function ZoomableImage({
       type="button"
       aria-label={`Enlarge image: ${image.alt}`}
       aria-haspopup="dialog"
-      data-cursor="view"
+      data-cursor="plain"
       data-zoom-src={image.src}
       data-zoom-alt={image.alt}
       data-zoom-width={image.width}
