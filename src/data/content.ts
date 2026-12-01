@@ -118,7 +118,7 @@ export const caseStudies: CaseStudy[] = [
       "Built to Apple's HIG: dashboards became points and streaks, and extra features were cut so the app stays light.",
     image: "/images/case-ios.webp",
     imageAlt:
-      "An iPhone showing the Buddy Up home screen, with today's tracks and progress, on a blue desk beside a notebook and pencil",
+      "An iPhone showing the Buddy Up home screen on a blue desk beside a wireframe notebook, pencil and coffee",
     href: "/case-studies/buddy-up-ios",
   },
   {
@@ -128,7 +128,7 @@ export const caseStudies: CaseStudy[] = [
       "The same app on Android: a two-colour purple palette, Noto Sans, and native parts like the FAB and snackbars.",
     image: "/images/case-android.webp",
     imageAlt:
-      "An Android phone showing the Buddy Up community feed on a purple desk beside a guitar pick, headphones and a marker",
+      "An Android phone showing the Buddy Up community feed on a purple desk beside headphones and a highlighter",
     href: "/case-studies/buddy-up-android",
   },
 ];
