@@ -52,8 +52,9 @@ export default function PageAnimations() {
         // If "design" wraps to the next line but "build" doesn't, break before "build" too, so the word
         // doesn't jump lines mid-swap (cleared at the end: by then the natural wrap matches)
         .set(sel("tagline-break"), { display: () => (wrapsWhenWider() ? "block" : "none") }, 0)
-        .fromTo(sel("tagline-strike"), { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.inOut" }, "-=0.25")
-        .to(sel("tagline-old"), { yPercent: -50, autoAlpha: 0, duration: 0.35, ease: "power2.in" }, "+=0.05")
+        // Short pauses: the tagline settles before "build" is struck, and the strike reads before the swap
+        .fromTo(sel("tagline-strike"), { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.inOut" }, "+=0.3")
+        .to(sel("tagline-old"), { yPercent: -50, autoAlpha: 0, duration: 0.35, ease: "power2.in" }, "+=0.35")
         .to(
           sel("tagline-word"),
           { width: () => widthOf("tagline-new"), duration: 0.4, ease: "power2.inOut", clearProps: "width" },

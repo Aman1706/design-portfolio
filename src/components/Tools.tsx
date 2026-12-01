@@ -17,13 +17,14 @@ const XXL_SCALE = 136 / 104; // ≥1920
 const COPIES = 4;
 
 /** Per-logo bob (rise, tilt, duration), from the Framer loop effects; different values keep them out of sync. */
+/** Kept small; a hovered logo bobs 2.5× as far (--bob-amp in globals.css, so it eases in and out). */
 const BOBS = [
-  { y: -8, rotate: 3, duration: 2.6 },
-  { y: -6, rotate: -3, duration: 3.1 },
-  { y: -9, rotate: 4, duration: 2.8 },
-  { y: -7, rotate: -3, duration: 3.3 },
-  { y: -8, rotate: 3, duration: 2.9 },
-  { y: -6, rotate: -4, duration: 3 },
+  { y: -4, rotate: 1.5, duration: 2.6 },
+  { y: -3, rotate: -1.5, duration: 3.1 },
+  { y: -4.5, rotate: 2, duration: 2.8 },
+  { y: -3.5, rotate: -1.5, duration: 3.3 },
+  { y: -4, rotate: 1.5, duration: 2.9 },
+  { y: -3, rotate: -2, duration: 3 },
 ];
 
 function ToolList({ copy }: { copy: number }) {
@@ -41,7 +42,7 @@ function ToolList({ copy }: { copy: number }) {
         return (
           <li
             key={tool.name}
-            className="shrink-0 animate-bob motion-reduce:animate-none"
+            className="shrink-0 animate-bob transition-[--bob-amp] duration-500 ease-out hover:[--bob-amp:2.5] motion-reduce:animate-none"
             style={
               {
                 "--bob-y": `${bob.y}px`,

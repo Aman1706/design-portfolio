@@ -40,11 +40,21 @@
   /* Extra breakpoint for large monitors (Tailwind's 2xl = 1536px is the step before it) */
   --breakpoint-3xl: 120rem; /* 1920px */
 
-  /* Hero avatar: rocks 0 → 5° and back (Framer loop effect, slowed from 0.8s linear so it stays calm) */
-  --animate-tilt: tilt 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-  @keyframes tilt {
-    to {
-      transform: rotate(5deg);
+  /* Hero avatar: drifts like a leaf on water — a slow, uneven loop of rise, sway and tilt (not a straight bob) */
+  --animate-float: float 11s ease-in-out infinite;
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    22% {
+      transform: translate(4px, -7px) rotate(2deg);
+    }
+    48% {
+      transform: translate(-2px, -11px) rotate(-1.5deg);
+    }
+    74% {
+      transform: translate(-5px, -4px) rotate(1.5deg);
     }
   }
 
@@ -52,7 +62,8 @@
   --animate-bob: bob 3s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
   @keyframes bob {
     to {
-      transform: translateY(var(--bob-y, -8px)) rotate(var(--bob-rotate, 3deg));
+      transform: translateY(calc(var(--bob-y, -4px) * var(--bob-amp)))
+        rotate(calc(var(--bob-rotate, 1.5deg) * var(--bob-amp)));
     }
   }
 

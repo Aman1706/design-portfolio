@@ -7,6 +7,11 @@ import { useEffect, useRef } from "react";
  * Drawn on a canvas with marching squares over 3D simplex noise; time is the noise's z axis.
  * Line colour is the element's `color`, so set it with a text-* token class.
  * Static (one frame) under reduced motion; pauses while off screen.
+ *
+ * Float targets: any `data-topo-float` element in the same parent (e.g. the hero avatar). The lines bend
+ * around it and follow it as it moves, as if it floats on them.
+ * Cursor wake: the lines bulge gently around a moving pointer and settle when it stops (fine pointers, motion
+ * allowed).
  */
 
 // ---- 3D simplex noise (Stefan Gustavson, public domain) ----
@@ -111,6 +116,27 @@ const LINES = 9;
 const LINE_WIDTH = 1.2;
 const FRAME_MS = 33; // ~30fps is plenty for a slow drift
 
+/**
+ * Cursor wake: while the pointer moves over the lines, they bulge gently around it (a soft bump that trails
+ * the pointer), then settle back once it stops. Fine pointers only.
+ */
+const WAKE_STRENGTH = 0.3; // contour levels span about ±0.85
+const WAKE_RADIUS = 110; // px
+/** How fast the bump catches up with the pointer, per frame (0–1): lower trails more, like dragging through water. */
+const WAKE_FOLLOW = 0.18;
+/** How much movement (px) fully stirs the lines, and how quickly they settle per frame once it stops. */
+const WAKE_STIR = 160;
+const WAKE_SETTLE = 0.94;
+
+/**
+ * Float: the field is raised in a soft ring just outside each target's edge, so the contours wrap around
+ * it like water around a floating leaf. It follows the target as it moves (e.g. the avatar's drift).
+ */
+const FLOAT_STRENGTH = 0.22;
+/** Ring centre and half-thickness, as multiples of the target's radius. */
+const FLOAT_RING = 1.15;
+const FLOAT_WIDTH = 0.45;
+
 type Props = {
   /** Stroke opacity (0–1). */
   opacity: number;
@@ -141,6 +167,52 @@ export default function TopoLines({ opacity, seed, className = "" }: Props) {
     let visible = true;
     let last = 0;
     const start = performance.now();
+    const targets = Array.from(wrap.parentElement?.querySelectorAll<HTMLElement>("[data-topo-float]") ?? []);
+    // Cursor wake: raw pointer position (wrap coordinates), the trailing bump's position, and how stirred it is
+    const pointer = { x: 0, y: 0 };
+    const wake = { x: 0, y: 0, energy: 0 };
+
+    /** Raises the field by `amp` in a ring of radius `ring` (0 = a round bump) and half-thickness `width`. */
+    const addRing = (cx: number, cy: number, ring: number, width: number, amp: number) => {
+      const reach = ring + width * 2.5;
+      const x0 = Math.max(0, Math.floor((cx - reach) / CELL));
+      const x1 = Math.min(cols - 1, Math.ceil((cx + reach) / CELL));
+      const y0 = Math.max(0, Math.floor((cy - reach) / CELL));
+      const y1 = Math.min(rows - 1, Math.ceil((cy + reach) / CELL));
+      for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+          const k = (Math.hypot(x * CELL - cx, y * CELL - cy) - ring) / width;
+          if (k > -2.5 && k < 2.5) field[y * cols + x] += amp * Math.exp(-k * k);
+        }
+      }
+    };
+
+    /** Rings each float target at its current (animated) position, so the lines wrap around it. */
+    const addFloats = () => {
+      const origin = wrap.getBoundingClientRect();
+      for (const el of targets) {
+        const box = el.getBoundingClientRect();
+        if (!box.width) continue; // hidden (e.g. the previous page kept mounted by Next)
+        const radius = Math.max(box.width, box.height) / 2;
+        addRing(
+          box.left + box.width / 2 - origin.left,
+          box.top + box.height / 2 - origin.top,
+          radius * FLOAT_RING,
+          radius * FLOAT_WIDTH,
+          FLOAT_STRENGTH,
+        );
+      }
+    };
+
+    /** Eases the wake toward the pointer, settles it, and adds its bump. */
+    const addWake = () => {
+      wake.x += (pointer.x - wake.x) * WAKE_FOLLOW;
+      wake.y += (pointer.y - wake.y) * WAKE_FOLLOW;
+      wake.energy *= WAKE_SETTLE;
+      // Ease the bump in and out rather than scaling it linearly with movement
+      const amp = WAKE_STRENGTH * (wake.energy * wake.energy * (3 - 2 * wake.energy));
+      addRing(wake.x, wake.y, 0, WAKE_RADIUS, amp);
+    };
 
     const resize = () => {
       const rect = wrap.getBoundingClientRect();
@@ -165,6 +237,8 @@ export default function TopoLines({ opacity, seed, className = "" }: Props) {
           field[y * cols + x] = noise(px * f, py * f, z) * 0.8 + noise(px * f * 2.1, py * f * 2.1, z * 1.3 + 10) * 0.2;
         }
       }
+      if (targets.length) addFloats();
+      if (wake.energy > 0.01) addWake();
       ctx.clearRect(0, 0, w, h);
       ctx.strokeStyle = color;
       ctx.globalAlpha = opacity;
@@ -220,16 +294,34 @@ export default function TopoLines({ opacity, seed, className = "" }: Props) {
     ro.observe(wrap);
 
     let io: IntersectionObserver | undefined;
+    const onMove = (e: PointerEvent) => {
+      if (!visible) return;
+      const box = wrap.getBoundingClientRect();
+      const x = e.clientX - box.left;
+      const y = e.clientY - box.top;
+      if (x < 0 || y < 0 || x > box.width || y > box.height) return;
+      // Starting fresh: jump the wake to the pointer instead of sweeping in from where it last was
+      if (wake.energy < 0.01) {
+        wake.x = x;
+        wake.y = y;
+      }
+      wake.energy = Math.min(1, wake.energy + Math.hypot(x - pointer.x, y - pointer.y) / WAKE_STIR);
+      pointer.x = x;
+      pointer.y = y;
+    };
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       io = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));
       io.observe(wrap);
       raf = requestAnimationFrame(loop);
+      if (finePointer) window.addEventListener("pointermove", onMove, { passive: true });
     }
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io?.disconnect();
+      window.removeEventListener("pointermove", onMove);
     };
   }, [opacity, seed]);
 

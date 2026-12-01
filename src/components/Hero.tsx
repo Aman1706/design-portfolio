@@ -32,10 +32,11 @@ export default function Hero() {
               </span>
             </span>
           </h1>
-          {/* Three layers so their transforms don't clash: scroll parallax (PageAnimations),
-              a constant rock (CSS animate-tilt), and the load-in scale (PageAnimations) on the image */}
+          {/* Three layers so their transforms don't clash: scroll parallax (PageAnimations), a slow drift
+              (CSS animate-float), and the load-in scale (PageAnimations) on the image.
+              data-topo-float: the contour lines bend around it as it drifts. */}
           <div className="shrink-0" data-animate="hero-parallax">
-            <div className="animate-tilt motion-reduce:animate-none">
+            <div className="animate-float motion-reduce:animate-none" data-topo-float>
               <Image
                 src="/images/avatar.webp"
                 alt={`Portrait of ${site.name}`}
