@@ -79,7 +79,14 @@
     transition: transform 300ms cubic-bezier(0.65, 0, 0.35, 1);
   }
 
-  .link-underline:hover::after,
+  /* Hover only where it's real: on touch screens a tapped link stays :hover, so its line would stick */
+  @media (hover: hover) {
+    .link-underline:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+
   .link-underline:focus-visible::after {
     transform: scaleX(1);
     transform-origin: left;
