@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { tools } from "@/data/content";
 import Container from "./Container";
 import SectionHeading, { Accent } from "./SectionHeading";
+import ToolsMarquee from "./ToolsMarquee";
 
 /**
  * The track is 2 copies of the list. Each copy (6 cards + gaps) is wider than the container at every
@@ -68,6 +69,7 @@ function ToolList({ copy }: { copy: number }) {
             <Image
               src={tool.icon}
               alt=""
+              draggable={false}
               width={tool.width}
               height={tool.height}
               style={
@@ -96,18 +98,12 @@ export default function Tools() {
           <Accent>Tools</Accent> of Choice
         </SectionHeading>
 
-        {/* Content-width strip of logo cards that fades out at its edges; pauses on hover. Static and wrapped under reduced motion.
-            py-3.5 leaves room for the cards' bob, which the overflow clip would otherwise cut off. */}
-        <div
-          className="group overflow-hidden mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] py-3.5 motion-reduce:mask-none"
-          data-animate="tools"
-        >
-          <div className="flex w-max animate-marquee [--marquee-duration:25s] group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center lg:[--marquee-duration:30s] 2xl:[--marquee-duration:36s] 3xl:[--marquee-duration:40s]">
-            {Array.from({ length: COPIES }, (_, copy) => (
-              <ToolList key={copy} copy={copy} />
-            ))}
-          </div>
-        </div>
+        {/* Drifting, draggable strip of logo cards (ToolsMarquee). Static and wrapped under reduced motion. */}
+        <ToolsMarquee>
+          {Array.from({ length: COPIES }, (_, copy) => (
+            <ToolList key={copy} copy={copy} />
+          ))}
+        </ToolsMarquee>
       </Container>
     </section>
   );
