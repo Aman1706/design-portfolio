@@ -5,6 +5,7 @@
 
 export const site = {
   name: "Aman Nayak",
+  url: "https://amannayak.work",
   role: "Product Designer",
   location: "Bangalore, IN",
   email: "aman.nayak@icloud.com",

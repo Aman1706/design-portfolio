@@ -2,7 +2,7 @@
 
 `resume.html` is the source for `public/Aman-Nayak-Resume.pdf` (A4, one page). It uses the site's palette and the self-hosted fonts in `src/fonts`.
 
-`{{PROTOTYPE_URL}}` is replaced at render time with an absolute link to the coded iOS prototype on the live site: currently `https://design-portfolio.aman-nayak1706.workers.dev/prototypes/buddy-up-ios/` (switch the host once the site has its own domain).
+`{{PROTOTYPE_URL}}` is replaced at render time with an absolute link to the coded iOS prototype on the live site: `https://amannayak.work/prototypes/buddy-up-ios/`. The contact line also links to `https://amannayak.work`.
 
 To re-render, print it with headless Chromium, for example Playwright:
 

@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { site } from "@/data/content";
 import { dmSans, oswald } from "@/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: "Aman Nayak — Product Designer",
   description: "Product designer in Bangalore. Six years of frontend engineering, now designing what I used to build.",
 };
