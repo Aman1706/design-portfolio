@@ -9,7 +9,8 @@ import type { CaseStudy } from "@/data/content";
  * Case studies, ported from the Framer "CaseStudyGallery" component.
  * - md and up: a row of cards; the hovered/focused one grows (flex-grow 1 → 1.85), its image zooms
  *   in slightly and its "View case study" line fades in. The last one hovered stays open.
- * - Below md: an accordion; one card is open at a time, showing the large image, description and link.
+ * - Below md: an accordion; at most one card is open, showing the large image, description and link.
+ *   Tapping the open card's header (its × button) closes it, leaving every card collapsed (active -1).
  * Both layouts are rendered and switched with CSS, so the static export needs no width measuring.
  */
 
@@ -111,7 +112,7 @@ function Row({ studies, active, setActive }: Props) {
   );
 }
 
-/** Below md: an accordion, one card open at a time. */
+/** Below md: an accordion, at most one card open. */
 function Accordion({ studies, active, setActive }: Props) {
   /** Collapsible area: grid rows 0fr ↔ 1fr animate to the content's height. */
   const collapse = (open: boolean) =>
@@ -146,7 +147,7 @@ function Accordion({ studies, active, setActive }: Props) {
                 type="button"
                 aria-expanded={open}
                 aria-controls={panelId}
-                onClick={() => setActive(i)}
+                onClick={() => setActive(open ? -1 : i)}
                 className={`flex w-full items-center text-left transition-[gap] duration-580 ${EASE} motion-reduce:transition-none ${
                   open ? "gap-0" : "gap-3.5"
                 }`}
@@ -195,13 +196,19 @@ function Accordion({ studies, active, setActive }: Props) {
 type Props = { studies: CaseStudy[]; active: number; setActive: (i: number) => void };
 
 export default function CaseStudyGallery({ studies }: { studies: CaseStudy[] }) {
-  // Shared by both layouts, so the open card carries over when the window crosses md
+  // Shared by both layouts, so the open card carries over when the window crosses md.
+  // The accordion can close every card (-1); the row always keeps one open, so it falls back to the last one.
   const [active, setActive] = useState(0);
+  const [lastOpen, setLastOpen] = useState(0);
+  const open = (i: number) => {
+    setActive(i);
+    if (i >= 0) setLastOpen(i);
+  };
 
   return (
     <div data-animate="case-study">
-      <Row studies={studies} active={active} setActive={setActive} />
-      <Accordion studies={studies} active={active} setActive={setActive} />
+      <Row studies={studies} active={active < 0 ? lastOpen : active} setActive={open} />
+      <Accordion studies={studies} active={active} setActive={open} />
     </div>
   );
 }
