@@ -1,9 +1,17 @@
-import Image from "next/image";
+import { preload } from "react-dom";
 import { hero, site } from "@/data/content";
 import Container from "./Container";
 import TopoLines from "./TopoLines";
 
+// Avatar (the mobile LCP image): 400px for phones, 612px (2x the largest display size) elsewhere.
+const AVATAR_SRC = "/images/avatar.webp";
+const AVATAR_SRC_SET = "/images/avatar-400.webp 400w, /images/avatar.webp 612w";
+const AVATAR_SIZES = "(min-width: 1920px) 306px, (min-width: 1536px) 266px, (min-width: 1024px) 226px, 186px";
+
 export default function Hero() {
+  // Same as next/image's `preload` prop, but with the srcset so the browser fetches the right size early.
+  preload(AVATAR_SRC, { as: "image", fetchPriority: "high", imageSrcSet: AVATAR_SRC_SET, imageSizes: AVATAR_SIZES });
+
   return (
     <section id="top" aria-label="Introduction" className="relative isolate" data-animate="hero">
       {/* Drifting contour lines, full width (background texture, so it bleeds past the content edges); reaches up through the gap to the navbar */}
@@ -37,13 +45,17 @@ export default function Hero() {
               data-topo-float: the contour lines bend around it as it drifts. */}
           <div className="shrink-0" data-animate="hero-parallax">
             <div className="animate-float motion-reduce:animate-none" data-topo-float>
-              <Image
-                src="/images/avatar.webp"
+              {/* Plain <img>: next/image drops srcSet when images are unoptimized (static export). */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={AVATAR_SRC}
+                srcSet={AVATAR_SRC_SET}
+                sizes={AVATAR_SIZES}
                 alt={`Portrait of ${site.name}`}
                 width={306}
                 height={306}
-                preload
-                sizes="(min-width: 1920px) 306px, (min-width: 1536px) 266px, (min-width: 1024px) 226px, 186px"
+                fetchPriority="high"
+                decoding="async"
                 className="size-46.5 shrink-0 object-cover lg:size-[clamp(186px,17.66vw,226px)] 2xl:size-66.5 3xl:size-76.5"
                 data-animate="hero-avatar"
               />
