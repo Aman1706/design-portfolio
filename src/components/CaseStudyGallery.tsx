@@ -9,8 +9,7 @@ import type { CaseStudy } from "@/data/content";
  * Case studies, ported from the Framer "CaseStudyGallery" component.
  * - md and up: a row of cards; the hovered/focused one grows (flex-grow 1 → 1.85), its image zooms
  *   in slightly and its "View case study" line fades in. The last one hovered stays open.
- * - Below md: an accordion; at most one card is open, showing the large image, description and link.
- *   Tapping the open card's header (its × button) closes it, leaving every card collapsed (active -1).
+ * - Below md: every card is shown full size (image, description and link), one under another.
  * Both layouts are rendered and switched with CSS, so the static export needs no width measuring.
  */
 
@@ -27,21 +26,6 @@ function Arrow() {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-    </svg>
-  );
-}
-
-function Plus({ open }: { open: boolean }) {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-      className={`transition-transform duration-400 ${EASE} motion-reduce:transition-none ${open ? "rotate-45" : ""}`}
-    >
-      <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
@@ -112,83 +96,30 @@ function Row({ studies, active, setActive }: Props) {
   );
 }
 
-/** Below md: an accordion, at most one card open. */
-function Accordion({ studies, active, setActive }: Props) {
-  /** Collapsible area: grid rows 0fr ↔ 1fr animate to the content's height. */
-  const collapse = (open: boolean) =>
-    `grid transition-[grid-template-rows] duration-580 ${EASE} motion-reduce:transition-none ${
-      open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-    }`;
-
+/** Below md: a stack of full cards, each showing its image, description and link. */
+function Stack({ studies }: { studies: CaseStudy[] }) {
   return (
     <ul className="flex flex-col gap-2.5 md:hidden">
-      {studies.map((study, i) => {
-        const open = i === active;
-        const panelId = `case-study-panel-${i}`;
-        return (
-          <li key={study.href} className="overflow-hidden rounded-[22px] border border-ink/8 bg-card p-2">
-            {/* Large image: also links to the case study; hidden from AT/tab order (the CTA is the link) */}
-            <div className={collapse(open)}>
-              <div className="min-h-0 overflow-hidden">
-                <Link
-                  href={study.href}
-                  tabIndex={-1}
-                  aria-hidden="true"
-                  data-cursor="view"
-                  className="relative mb-1.5 block aspect-[1/0.62] overflow-hidden rounded-xl bg-divider"
-                >
-                  <Cover study={study} open={open} sizes="100vw" />
-                </Link>
-              </div>
+      {studies.map((study) => (
+        <li key={study.href} className="overflow-hidden rounded-[22px] border border-ink/8 bg-card p-2">
+          <Link href={study.href} className="group flex flex-col">
+            <div data-cursor="view" className="relative aspect-[1/0.62] overflow-hidden rounded-xl bg-divider">
+              <Cover study={study} open={false} sizes="100vw" />
             </div>
-
-            <h3>
-              <button
-                type="button"
-                aria-expanded={open}
-                aria-controls={panelId}
-                onClick={() => setActive(open ? -1 : i)}
-                className={`flex w-full items-center text-left transition-[gap] duration-580 ${EASE} motion-reduce:transition-none ${
-                  open ? "gap-0" : "gap-3.5"
-                }`}
-              >
-                {/* Thumbnail while closed */}
-                <span
-                  aria-hidden="true"
-                  className={`relative h-21 shrink-0 overflow-hidden rounded-lg bg-divider transition-[width,opacity] duration-580 ${EASE} motion-reduce:transition-none ${
-                    open ? "w-0 opacity-0" : "w-21 opacity-100"
-                  }`}
-                >
-                  <Image src={study.image} alt="" fill sizes="84px" className="object-cover" />
-                </span>
-                <span
-                  className={`flex min-w-0 flex-1 flex-col gap-2 transition-[padding] duration-580 ${EASE} motion-reduce:transition-none ${
-                    open ? "px-2 pt-3 pb-1.5" : "py-1.5"
-                  }`}
-                >
-                  <span className={labelClass}>{study.label}</span>
-                  <span className="font-display text-[24px] leading-[1.08] font-bold">{study.title}</span>
-                </span>
-                <span className="mr-1.5 grid size-7.5 shrink-0 place-items-center rounded-full border border-ink/8">
-                  <Plus open={open} />
-                </span>
-              </button>
-            </h3>
-
-            <div id={panelId} className={collapse(open)} inert={!open}>
-              <div className="min-h-0 overflow-hidden">
-                <div className="flex flex-col gap-3.5 px-2 pt-1.5 pb-2">
-                  <p className="text-[15px] leading-normal text-ink/70">{study.description}</p>
-                  <Link href={study.href} className={`${ctaClass} hover:text-ink`}>
-                    View case study
-                    <Arrow />
-                  </Link>
-                </div>
+            <div className="flex flex-col gap-3.5 px-2 pt-4.5 pb-2">
+              <div className="flex flex-col gap-2">
+                <p className={labelClass}>{study.label}</p>
+                <h3 className="font-display text-[24px] leading-[1.08] font-bold">{study.title}</h3>
               </div>
+              <p className="text-[15px] leading-normal text-ink/70">{study.description}</p>
+              <span className={`${ctaClass} group-hover:text-ink`}>
+                View case study
+                <Arrow />
+              </span>
             </div>
-          </li>
-        );
-      })}
+          </Link>
+        </li>
+      ))}
     </ul>
   );
 }
@@ -196,19 +127,12 @@ function Accordion({ studies, active, setActive }: Props) {
 type Props = { studies: CaseStudy[]; active: number; setActive: (i: number) => void };
 
 export default function CaseStudyGallery({ studies }: { studies: CaseStudy[] }) {
-  // Shared by both layouts, so the open card carries over when the window crosses md.
-  // The accordion can close every card (-1); the row always keeps one open, so it falls back to the last one.
   const [active, setActive] = useState(0);
-  const [lastOpen, setLastOpen] = useState(0);
-  const open = (i: number) => {
-    setActive(i);
-    if (i >= 0) setLastOpen(i);
-  };
 
   return (
     <div data-animate="case-study">
-      <Row studies={studies} active={active < 0 ? lastOpen : active} setActive={open} />
-      <Accordion studies={studies} active={active} setActive={open} />
+      <Row studies={studies} active={active} setActive={setActive} />
+      <Stack studies={studies} />
     </div>
   );
 }

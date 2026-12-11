@@ -94,7 +94,7 @@ export type CaseStudy = {
   /** Small uppercase label above the title. */
   label: string;
   title: string;
-  /** Shown in the phone accordion when the card is open. */
+  /** Shown on the full-size phone cards. */
   description: string;
   image: string;
   imageAlt: string;
